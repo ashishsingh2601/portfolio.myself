@@ -23,13 +23,15 @@ import typescript from "./tech/typescript.png";
 import threejs from "./tech/threejs.svg";
 import paytm from "./company/paytm.png"
 import jwilliamson from "./company/jwilliamson.png"
+import infa from "./company/infa.png";
+import salesforce from "./company/salesforce.svg";
 
 import carrent from "./carrent.png";
 import jobit from "./jobit.png";
 import tripguide from "./tripguide.png";
 import ashishResume from "./_ashish_singh_resume_new.pdf"
 
-import twitterSvg from "./socialIcons/twitter.svg"
+import xSvg from "./socialIcons/x.svg";
 import mediumSvg from "./socialIcons/medium.svg"
 import linkedInSvg from "./socialIcons/linkedIn.svg"
 import githubSvg from "./socialIcons/github.svg"
@@ -65,7 +67,9 @@ export {
   tripguide,
   paytm,
   jwilliamson,
-  twitterSvg,
+  xSvg,
+  infa,
+  salesforce,
   mediumSvg,
   linkedInSvg,
   githubSvg,
