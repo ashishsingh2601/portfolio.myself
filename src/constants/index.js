@@ -144,7 +144,7 @@ const profile = {
 };
 
 const experiences = [
-  // TODO(ashish): confirm Salesforce title and start date, and the Informatica end date.
+  // TODO(ashish): confirm the Salesforce job title.
   {
     company: "Salesforce",
     logo: salesforce,
@@ -152,8 +152,8 @@ const experiences = [
     roles: [
       {
         title: "TBD",
-        start: "TBD",
-        end: "TBD",
+        start: "2026-03",
+        end: "present",
         impact: [
           { value: "0 → 100%", label: "API breaks caught before merge" },
           { value: "−92%", label: "CI failure detection time" },
@@ -182,7 +182,7 @@ const experiences = [
       {
         title: "Software Engineer",
         start: "2024-06",
-        end: "TBD",
+        end: "2026-02",
         impact: [
           { value: "60+", label: "complex UI defects resolved" },
           { value: "132 files", label: "in one visual regression suite" },
