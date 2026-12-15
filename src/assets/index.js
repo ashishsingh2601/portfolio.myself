@@ -30,6 +30,8 @@ import carrent from "./carrent.png";
 import jobit from "./jobit.png";
 import tripguide from "./tripguide.png";
 import ashishResume from "./_ashish_singh_resume_new.pdf"
+// TODO(ashish): replace with your photo (square image works best), keep the export name.
+import heroImage from "./avatar-placeholder.svg";
 
 import xSvg from "./socialIcons/x.svg";
 import mediumSvg from "./socialIcons/medium.svg"
@@ -77,5 +79,6 @@ export {
   threadIt,
   golang,
   ashishResume,
+  heroImage,
   clearConnect,
 };
