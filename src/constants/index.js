@@ -12,11 +12,12 @@ import {
   docker,
   paytm,
   jwilliamson,
-  threadIt,
   golang,
-  clearConnect,
   infa,
   salesforce,
+  loosequadImg,
+  clearconnectImg,
+  foodifyImg,
   xSvg,
   mediumSvg,
   linkedInSvg,
@@ -264,121 +265,40 @@ const openSource = [
   },
 ];
 
+// Facts verified 2026-12-16 against each repo, its package.json and npm.
 const projects = [
   {
-    name: "ThreadIt",
-    description:
-      "Reddit clone built with communities in mind, used modern technologies and libraries to make ThreadIt.",
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "next.js",
-        color: "green-text-gradient",
-      },
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "shadcn-ui",
-        color: "green-text-gradient",
-      },
-      {
-        name: "tanStack-query",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "prisma",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "oAuth2.0",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: threadIt,
-    source_code_link: "https://github.com/ashishsingh2601/ThreadIt",
-    live_project_link: "https://thread-it-rust.vercel.app/"
+    name: "loosequad",
+    kind: "npm package",
+    description: "A loose quadtree for moving objects: O(1) moves, iterative traversal, zero dependencies.",
+    image: loosequadImg,
+    liveUrl: "https://ashishsingh2601.github.io/loosequad/",
+    codeUrl: "https://github.com/ashishsingh2601/loosequad",
+    npmUrl: "https://www.npmjs.com/package/loosequad",
+    stat: "590+ npm downloads",
+    highlights: ["Spatial indexing", "O(1) moves", "Benchmarked vs d3-quadtree", "Zero dependencies"],
+    tech: ["TypeScript", "Vitest", "tsup", "Biome"],
   },
   {
     name: "ClearConnect",
-    description:
-      "Real-time video chat application build for seamless communication from anywhere round the globe.",
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "node.js",
-        color: "green-text-gradient",
-      },
-      {
-        name: "MUI",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "WebRTC",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Socket.IO",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "Peer.js",
-        color: "blue-text-gradient",
-      },
-    ],
-    image: clearConnect,
-    source_code_link: "https://github.com/ashishsingh2601/ClearConnect",
-    live_project_link: "https://clearconnect.netlify.app/"
+    kind: "Real-time app",
+    description: "Free 1:1 video calls. Share a link, talk face to face.",
+    image: clearconnectImg,
+    liveUrl: "https://clearconnect.netlify.app",
+    codeUrl: "https://github.com/ashishsingh2601/ClearConnect",
+    highlights: ["Peer-to-peer WebRTC video", "Socket.IO signaling", "STUN/TURN NAT traversal", "Installable PWA", "Web push notifications"],
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Node.js", "Express", "Socket.IO", "WebRTC"],
   },
-  // {
-  //   name: "Job IT",
-  //   description:
-  //     "Web application that enables users to search for job openings, view estimated salary ranges for positions, and locate available jobs based on their current location.",
-  //   tags: [
-  //     {
-  //       name: "react",
-  //       color: "blue-text-gradient",
-  //     },
-  //     {
-  //       name: "restapi",
-  //       color: "green-text-gradient",
-  //     },
-  //     {
-  //       name: "scss",
-  //       color: "pink-text-gradient",
-  //     },
-  //   ],
-  //   image: jobit,
-  //   source_code_link: "https://github.com/",
-  // },
-  // {
-  //   name: "Trip Guide",
-  //   description:
-  //     "A comprehensive travel booking platform that allows users to book flights, hotels, and rental cars, and offers curated recommendations for popular destinations.",
-  //   tags: [
-  //     {
-  //       name: "nextjs",
-  //       color: "blue-text-gradient",
-  //     },
-  //     {
-  //       name: "supabase",
-  //       color: "green-text-gradient",
-  //     },
-  //     {
-  //       name: "css",
-  //       color: "pink-text-gradient",
-  //     },
-  //   ],
-  //   image: tripguide,
-  //   source_code_link: "https://github.com/",
-  // },
+  {
+    name: "Foodify",
+    kind: "Full-stack app",
+    description: "Food delivery app: find restaurants by city, order and pay online.",
+    image: foodifyImg,
+    liveUrl: "https://foodify-frontend-048b.onrender.com",
+    codeUrl: "https://github.com/ashishsingh2601/foodify",
+    highlights: ["Stripe payments", "Auth0 authentication", "MongoDB", "Cloudinary image uploads", "Dark mode"],
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui", "React Query", "Node.js", "Express", "MongoDB", "Stripe", "Auth0"],
+  },
 ];
 
 export { skills, experiences, testimonials, openSource, projects };

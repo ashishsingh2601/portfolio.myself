@@ -32,14 +32,15 @@ import tripguide from "./tripguide.png";
 import ashishResume from "./_ashish_singh_resume_new.pdf"
 // TODO(ashish): replace with your photo (square image works best), keep the export name.
 import heroImage from "./avatar-placeholder.svg";
+import loosequadImg from "./projects/loosequad.jpg";
+import clearconnectImg from "./projects/clearconnect.jpg";
+import foodifyImg from "./projects/foodify.jpg";
 
 import xSvg from "./socialIcons/x.svg";
 import mediumSvg from "./socialIcons/medium.svg"
 import linkedInSvg from "./socialIcons/linkedIn.svg"
 import githubSvg from "./socialIcons/github.svg"
 import instagramSvg from "./socialIcons/instagram.svg"
-import clearConnect from "./ClearConnect.png"
-import threadIt from "./threadIt.png"
 
 
 export {
@@ -76,9 +77,10 @@ export {
   linkedInSvg,
   githubSvg,
   instagramSvg,
-  threadIt,
   golang,
   ashishResume,
   heroImage,
-  clearConnect,
+  loosequadImg,
+  clearconnectImg,
+  foodifyImg,
 };
