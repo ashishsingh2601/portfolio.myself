@@ -39,25 +39,36 @@ const ProjectCard = ({ index, name, kind, description, image, liveUrl, codeUrl, 
           target='_blank'
           rel='noreferrer'
           aria-label={`Open ${name} live`}
-          className='relative block w-full h-[210px] overflow-hidden rounded-xl ring-1 ring-white/10 bg-black-200'
+          className='relative flex items-center justify-center w-full h-[210px] overflow-hidden rounded-xl ring-1 ring-white/10 group-hover:ring-white/25 bg-black-200 transition'
         >
+          {/* Blurred copy fills the letterbox so the whole screenshot stays visible */}
+          <img
+            src={image}
+            alt=''
+            aria-hidden='true'
+            loading='lazy'
+            className='absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-40'
+          />
           <img
             src={image}
             alt={`${name} landing page`}
             loading='lazy'
-            className='w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]'
+            className='relative max-w-full max-h-full object-contain drop-shadow-xl'
           />
-          <span className='absolute top-3 left-3 rounded-full bg-primary/80 backdrop-blur px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white-100 ring-1 ring-white/10'>
+        </a>
+
+        <div className='mt-4 flex flex-wrap items-center gap-2'>
+          <span className='rounded-full bg-primary px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white-100 ring-1 ring-white/10'>
             {kind}
           </span>
           {stat && (
-            <span className='absolute top-3 right-3 rounded-full bg-emerald-950/70 backdrop-blur px-2.5 py-1 text-[11px] font-semibold text-emerald-300 ring-1 ring-emerald-400/30'>
+            <span className='rounded-full bg-[#022c22] px-2.5 py-1 text-[11px] font-semibold text-[#a7f3d0] ring-1 ring-[#34d399]/40'>
               {stat}
             </span>
           )}
-        </a>
+        </div>
 
-        <div className='mt-5'>
+        <div className='mt-3'>
           <h3 className='text-white font-bold text-[22px]'>{name}</h3>
           <p className='mt-2 text-secondary text-[14.5px] leading-relaxed'>{description}</p>
         </div>
