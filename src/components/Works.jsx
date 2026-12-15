@@ -21,7 +21,7 @@ const NpmIcon = () => (
   </svg>
 );
 
-const ProjectCard = ({ index, name, kind, description, image, liveUrl, codeUrl, npmUrl, stat, highlights, tech }) => {
+const ProjectCard = ({ index, name, kind, description, image, imagePosition, liveUrl, codeUrl, npmUrl, stat, highlights, tech }) => {
   const reduce = useReducedMotion();
 
   return (
@@ -39,21 +39,14 @@ const ProjectCard = ({ index, name, kind, description, image, liveUrl, codeUrl, 
           target='_blank'
           rel='noreferrer'
           aria-label={`Open ${name} live`}
-          className='relative flex items-center justify-center w-full h-[210px] overflow-hidden rounded-xl ring-1 ring-white/10 group-hover:ring-white/25 bg-black-200 transition'
+          className='block w-full aspect-[3/2] overflow-hidden rounded-xl ring-1 ring-white/10 group-hover:ring-white/25 bg-black-200 transition'
         >
-          {/* Blurred copy fills the letterbox so the whole screenshot stays visible */}
-          <img
-            src={image}
-            alt=''
-            aria-hidden='true'
-            loading='lazy'
-            className='absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-40'
-          />
           <img
             src={image}
             alt={`${name} landing page`}
             loading='lazy'
-            className='relative max-w-full max-h-full object-contain drop-shadow-xl'
+            style={{ objectPosition: imagePosition }}
+            className='w-full h-full object-cover'
           />
         </a>
 
