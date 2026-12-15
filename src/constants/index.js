@@ -6,16 +6,10 @@ import {
   javascript,
   typescript,
   html,
-  css,
   reactjs,
-  redux,
-  tailwind,
   nodejs,
   mongodb,
-  git,
-  figma,
   docker,
-  threejs,
   paytm,
   jwilliamson,
   threadIt,
@@ -48,62 +42,82 @@ export const socialLinks = [
   { name: "Instagram", url: "https://www.instagram.com/iashishere/", icon: instagramSvg },
 ];
 
-const technologies = [
+const skills = [
   {
-    name: "HTML 5",
-    icon: html,
+    category: "Languages",
+    items: [
+      { name: "TypeScript", icon: typescript },
+      { name: "JavaScript", icon: javascript },
+      { name: "Go", icon: golang },
+      { name: "Python" },
+      { name: "C++" },
+      { name: "Shell / Bash" },
+      { name: "HTML / CSS", icon: html },
+    ],
   },
   {
-    name: "CSS 3",
-    icon: css,
+    category: "AI Engineering",
+    items: [
+      { name: "Claude Code" },
+      { name: "Agentic Workflows" },
+      { name: "Multi-Agent Orchestration" },
+      { name: "Custom Agent Skills" },
+      { name: "MCP" },
+    ],
   },
   {
-    name: "JavaScript",
-    icon: javascript,
+    category: "Frontend",
+    items: [
+      { name: "React", icon: reactjs },
+      { name: "GraphQL" },
+      { name: "Design Systems" },
+      { name: "Design Tokens" },
+      { name: "Storybook" },
+      { name: "Stylus" },
+    ],
   },
   {
-    name: "TypeScript",
-    icon: typescript,
+    category: "Backend",
+    items: [
+      { name: "Node.js", icon: nodejs },
+      { name: "REST APIs" },
+      { name: "WebSockets" },
+      { name: "Kafka" },
+      { name: "PostgreSQL" },
+      { name: "MongoDB", icon: mongodb },
+    ],
   },
   {
-    name: "React JS",
-    icon: reactjs,
+    category: "Build & CI/CD",
+    items: [
+      { name: "Rollup" },
+      { name: "Vite" },
+      { name: "webpack" },
+      { name: "GitHub Actions" },
+      { name: "Docker", icon: docker },
+      { name: "semantic-release" },
+      { name: "Monorepos" },
+    ],
   },
   {
-    name: "Redux Toolkit",
-    icon: redux,
+    category: "Testing & Quality",
+    items: [
+      { name: "Jest" },
+      { name: "React Testing Library" },
+      { name: "Playwright" },
+      { name: "MSW" },
+      { name: "ESLint" },
+      { name: "WCAG 2.2 AA" },
+    ],
   },
   {
-    name: "Tailwind CSS",
-    icon: tailwind,
-  },
-  {
-    name: "Node JS",
-    icon: nodejs,
-  },
-  {
-    name: "MongoDB",
-    icon: mongodb,
-  },
-  {
-    name: "Golang",
-    icon: golang,
-  },
-  {
-    name: "Three JS",
-    icon: threejs,
-  },
-  {
-    name: "git",
-    icon: git,
-  },
-  {
-    name: "figma",
-    icon: figma,
-  },
-  {
-    name: "docker",
-    icon: docker,
+    category: "Leadership",
+    muted: true,
+    items: [
+      { name: "Release Ownership" },
+      { name: "Code Review" },
+      { name: "Cross-Team Collaboration" },
+    ],
   },
 ];
 
@@ -355,4 +369,4 @@ const projects = [
   // },
 ];
 
-export { technologies, experiences, testimonials, openSource, projects };
+export { skills, experiences, testimonials, openSource, projects };
