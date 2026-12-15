@@ -45,8 +45,8 @@ dashboard, delete (or disconnect Git from) the projects `portfolio-myself-olmp` 
 ## Open Source section (updates itself)
 
 A daily CI run (04:23 UTC) fetches public PRs and issues authored by
-`ashishsingh2601` since 2025-01-01 in repos he doesn't own, plus the
-organisations behind them and his **public** org memberships, and writes
+`ashishsingh2601` since 2025-01-01 in repos the account doesn't own, plus the
+organisations behind them and the account's **public** org memberships, and writes
 `src/data/openSource.json`. It deploys only if that data changed. Pushes
 and manual runs refresh it too.
 
