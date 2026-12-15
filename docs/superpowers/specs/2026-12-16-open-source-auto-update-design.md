@@ -2,13 +2,13 @@
 
 ## Intent
 New open-source work should appear on the portfolio without hand edits:
-PRs Ashish opens and issues he reports, plus the organisations behind them,
-the way his GitHub profile shows "@apache · @Hacker0x01" and his orgs.
+PRs Ashish opens and issues Ashish reports, plus the organisations behind them,
+the way the GitHub profile shows "@apache · @Hacker0x01" and the member orgs.
 
 ## Decisions (from the conversation)
 - **What is tracked automatically:** public PRs and issues authored by
-  `ashishsingh2601` in repos he does not own, created on or after
-  **2025-01-01** (drops the 2019–2021 student-era items he asked to remove;
+  `ashishsingh2601` in repos the account does not own, created on or after
+  **2025-01-01** (drops the 2019–2021 student-era items Ashish asked to remove;
   the gap between May 2021 and April 2025 makes any cutoff in it equivalent).
 - **Comment-only contributions:** manual list only (GitHub cannot tell a
   proposed fix from a "+1"). First entry: react-datepicker #5650, labelled
@@ -18,9 +18,9 @@ the way his GitHub profile shows "@apache · @Hacker0x01" and his orgs.
   so the Deployments tab gets an entry only on days with real news. Visitors
   never call GitHub.
 - **Org pills (subtle):** "Contributed to" = organisations owning repos in
-  the tracked list (auto). "Member of" = public org memberships (auto). His
+  the tracked list (auto). "Member of" = public org memberships (auto). The
   FOSSASIA and opntec memberships are currently **private**, so they are
-  invisible to the API until he makes them public.
+  invisible to the API until they are made public.
 
 ## Approaches considered
 1. Live in the browser (like the npm badge): instant, but 2+ GitHub searches
@@ -32,7 +32,7 @@ the way his GitHub profile shows "@apache · @Hacker0x01" and his orgs.
 
 ## Behaviour
 - Status from GitHub: PR Open / Merged / Closed; issue Open / Closed.
-- An issue he reported that his own PR closes ("Fixes/Closes/Resolves #N" in
+- An issue Ashish reported that Ashish's own PR closes ("Fixes/Closes/Resolves #N" in
   the PR body) folds into that PR's card: "Fixes the bug I reported in #N."
 - Manual overrides keyed by URL keep curated text (e.g. #5580 "Fixed
   upstream", credited to maintainer PR #6056).
