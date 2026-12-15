@@ -44,3 +44,9 @@ describe("projects", () => {
     expect(byName("loosequad").highlights).toEqual(expect.arrayContaining(["O(1) moves", "Zero dependencies"]));
   });
 });
+
+describe("project previews", () => {
+  it("frames each screenshot on its most important part", () => {
+    expect(projects.map((p) => p.imagePosition)).toEqual(["top", "center", "15% 50%"]);
+  });
+});
