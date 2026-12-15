@@ -4,9 +4,9 @@ const styles = {
   padding: "sm:px-16 px-6 sm:py-16 py-10",
 
   heroHeadText:
-    "font-black text-white lg:text-[80px] sm:text-[60px] xs:text-[50px] text-[40px] lg:leading-[98px] mt-2",
+    "font-black text-white text-[40px] xs:text-[48px] sm:text-[56px] md:text-[52px] lg:text-[68px] xl:text-[76px] leading-[1.15] mt-2",
   heroSubText:
-    "text-[#dfd9ff] font-medium lg:text-[15px] sm:text-[12px] xs:text-[9px] text-[12px] lg:leading-[30px]",
+    "text-[#dfd9ff] font-medium text-[18px] sm:text-[20px] lg:text-[24px] leading-snug",
 
   sectionHeadText:
     "text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px]",

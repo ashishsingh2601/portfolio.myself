@@ -6,23 +6,22 @@ import {
   javascript,
   typescript,
   html,
-  css,
   reactjs,
-  redux,
-  tailwind,
   nodejs,
   mongodb,
-  git,
-  figma,
   docker,
-  jobit,
-  tripguide,
-  threejs,
   paytm,
   jwilliamson,
   threadIt,
   golang,
-  clearConnect
+  clearConnect,
+  infa,
+  salesforce,
+  xSvg,
+  mediumSvg,
+  linkedInSvg,
+  githubSvg,
+  instagramSvg,
 } from "../assets";
 
 
@@ -30,152 +29,171 @@ import {
 
 
 export const navLinks = [
+  { id: "about", title: "About" },
+  { id: "work", title: "Experience" },
+  { id: "contact", title: "Contact" },
+];
+
+export const socialLinks = [
+  { name: "X", url: "https://x.com/echtcipher", icon: xSvg },
+  { name: "Medium", url: "https://medium.com/@ashishere", icon: mediumSvg },
+  { name: "LinkedIn", url: "https://www.linkedin.com/in/ashishh99/", icon: linkedInSvg },
+  { name: "GitHub", url: "https://github.com/ashishsingh2601", icon: githubSvg },
+  { name: "Instagram", url: "https://www.instagram.com/iashishere/", icon: instagramSvg },
+];
+
+const skills = [
   {
-    id: "resume",
-    title: "Resume",
+    category: "Languages",
+    items: [
+      { name: "TypeScript", icon: typescript },
+      { name: "JavaScript", icon: javascript },
+      { name: "Go", icon: golang },
+      { name: "Python" },
+      { name: "C++" },
+      { name: "Shell / Bash" },
+      { name: "HTML / CSS", icon: html },
+    ],
   },
   {
-    id: "about",
-    title: "About",
+    category: "AI Engineering",
+    items: [
+      { name: "Claude Code" },
+      { name: "Agentic Workflows" },
+      { name: "Multi-Agent Orchestration" },
+      { name: "Custom Agent Skills" },
+      { name: "MCP" },
+    ],
   },
   {
-    id: "work",
-    title: "Work",
+    category: "Frontend",
+    items: [
+      { name: "React", icon: reactjs },
+      { name: "GraphQL" },
+      { name: "Design Systems" },
+      { name: "Design Tokens" },
+      { name: "Storybook" },
+      { name: "Stylus" },
+    ],
   },
   {
-    id: "contact",
-    title: "Contact",
+    category: "Backend",
+    items: [
+      { name: "Node.js", icon: nodejs },
+      { name: "REST APIs" },
+      { name: "WebSockets" },
+      { name: "Kafka" },
+      { name: "PostgreSQL" },
+      { name: "MongoDB", icon: mongodb },
+    ],
+  },
+  {
+    category: "Build & CI/CD",
+    items: [
+      { name: "Rollup" },
+      { name: "Vite" },
+      { name: "webpack" },
+      { name: "GitHub Actions" },
+      { name: "Docker", icon: docker },
+      { name: "semantic-release" },
+      { name: "Monorepos" },
+    ],
+  },
+  {
+    category: "Testing & Quality",
+    items: [
+      { name: "Jest" },
+      { name: "React Testing Library" },
+      { name: "Playwright" },
+      { name: "MSW" },
+      { name: "ESLint" },
+      { name: "WCAG 2.2 AA" },
+    ],
+  },
+  {
+    category: "Leadership",
+    muted: true,
+    items: [
+      { name: "Release Ownership" },
+      { name: "Code Review" },
+      { name: "Cross-Team Collaboration" },
+    ],
   },
 ];
 
-const services = [
-  {
-    title: "Web Developer",
-  },
-  {
-    title: "Coding Mentor",
-  },
-  {
-    title: "Aspiring Full Stack Developer",
-  },
-  {
-    title: "Content Creator / Blog Writer",
-  },
-  {
-    title: "Competitive Programmer",
-  },
-  {
-    title: "Open Source Contributor",
-  },
-  {
-    title: "Blockchain Enthusiast",
-  },
-  {
-    title: "AI Enthusiast",
-  },
-];
-
-const technologies = [
-  {
-    name: "HTML 5",
-    icon: html,
-  },
-  {
-    name: "CSS 3",
-    icon: css,
-  },
-  {
-    name: "JavaScript",
-    icon: javascript,
-  },
-  {
-    name: "TypeScript",
-    icon: typescript,
-  },
-  {
-    name: "React JS",
-    icon: reactjs,
-  },
-  {
-    name: "Redux Toolkit",
-    icon: redux,
-  },
-  {
-    name: "Tailwind CSS",
-    icon: tailwind,
-  },
-  {
-    name: "Node JS",
-    icon: nodejs,
-  },
-  {
-    name: "MongoDB",
-    icon: mongodb,
-  },
-  {
-    name: "Golang",
-    icon: golang,
-  },
-  {
-    name: "Three JS",
-    icon: threejs,
-  },
-  {
-    name: "git",
-    icon: git,
-  },
-  {
-    name: "figma",
-    icon: figma,
-  },
-  {
-    name: "docker",
-    icon: docker,
-  },
-];
-
+// Grouped by company, newest first. Dates: "YYYY-MM", "present" or "TBD".
+// Roles inside a company are newest first.
 const experiences = [
+  // TODO(ashish): Salesforce title, dates, highlights and tech.
   {
-    title: "Web Development Intern",
-    company_name: "JWilliamson.INC",
-    icon: jwilliamson,
-    iconBg: "#383E56",
-    date: "March 2021 - July 2021",
-    points: [
-      "UI Development: React.js, AntDesign",
-      "Twitch Extention Development: React.js, Node.js, Express.js, Twitch Developer Rig, Ngrok",
-      "Built Discord Bots: Using Python",
-      "Worked With AWS",
-      "Got familiar with Docker, K8S Architecture and workflow"
+    company: "Salesforce",
+    logo: salesforce,
+    logoBg: "#ffffff",
+    roles: [{ title: "TBD", start: "TBD", end: "TBD", points: ["TBD"], tech: [] }],
+  },
+  // TODO(ashish): Informatica end date, more highlights and tech.
+  {
+    company: "Informatica",
+    logo: infa,
+    logoBg: "#383E56",
+    roles: [
+      {
+        title: "Software Engineer",
+        start: "2024-06",
+        end: "TBD",
+        points: ["Contributing to Informatica's Design System 'Droplets'"],
+        tech: ["Design Systems"],
+      },
     ],
   },
   {
-    title: "Software Engineer Intern",
-    company_name: "Paytm",
-    icon: paytm,
-    iconBg: "#E6DEDD",
-    date: "April 2022 - July 2022",
-    points: [
-      "Worked with BO team on NAGAD Wallet Project",
-      "Tech Used: React.js, TypeScript, Redux",
-    ]
-  },
-  {
-    title: "Software Engineer",
-    company_name: "Paytm",
-    icon: paytm,
-    iconBg: "#383E56",
-    date: "July 2022 - Present",
-    points: [
-      "Working on NAGAD Wallet project",
-      "Build Complex modules like USER TYPE, Cashback Reversal, Limit Heads, Onboarding logic and components",
-      "Wrote validations with all the edge cases",
-      "Wrote readable, resusable code",
-      "Built common components that are used throughout the application",
-      "Tech Used: React.js, TypeScript, Material UI, Redux, React Hook Form",
+    company: "Paytm",
+    logo: paytm,
+    logoBg: "#E6DEDD",
+    roles: [
+      {
+        title: "Software Engineer",
+        start: "2022-07",
+        end: "2024-05",
+        points: [
+          "Working on NAGAD Wallet project",
+          "Built complex modules like USER TYPE, Cashback Reversal, Limit Heads, Onboarding logic and components",
+          "Wrote validations with all the edge cases",
+          "Wrote readable, reusable code",
+          "Built common components that are used throughout the application",
+        ],
+        tech: ["React", "TypeScript", "Material UI", "Redux", "React Hook Form"],
+      },
+      {
+        title: "Software Engineer Intern",
+        start: "2022-04",
+        end: "2022-07",
+        points: ["Worked with BO team on NAGAD Wallet Project"],
+        tech: ["React", "TypeScript", "Redux"],
+      },
     ],
   },
-  
+  {
+    company: "JWilliamson.INC",
+    logo: jwilliamson,
+    logoBg: "#E6DEDD",
+    earlier: true,
+    roles: [
+      {
+        title: "Web Development Intern",
+        start: "2021-03",
+        end: "2021-07",
+        points: [
+          "UI development with React.js and Ant Design",
+          "Twitch extension development with React.js, Node.js, Express.js, Twitch Developer Rig and Ngrok",
+          "Built Discord bots in Python",
+          "Worked with AWS",
+          "Got familiar with Docker, Kubernetes architecture and workflow",
+        ],
+        tech: ["React", "Ant Design", "Node.js", "Express", "Python", "AWS"],
+      },
+    ],
+  },
 ];
 
 const testimonials = [
@@ -202,6 +220,47 @@ const testimonials = [
     designation: "CTO",
     company: "456 Enterprises",
     image: "https://randomuser.me/api/portraits/women/6.jpg",
+  },
+];
+
+// Curated open-source work. Stars and statuses are snapshots (2026-12-16); update by hand.
+const openSource = [
+  {
+    type: "pr",
+    repo: "apache/airflow",
+    repoUrl: "https://github.com/apache/airflow",
+    stars: "48k",
+    title: "Keep polling trigger data after a network or server error",
+    number: 78870,
+    url: "https://github.com/apache/airflow/pull/78870",
+    status: "Open",
+    date: "Dec 2026",
+  },
+  {
+    type: "pr",
+    repo: "Hacker0x01/react-datepicker",
+    repoUrl: "https://github.com/Hacker0x01/react-datepicker",
+    stars: "8.4k",
+    title: "fix: keep datepicker popper inside the viewport on narrow screens",
+    number: 6346,
+    url: "https://github.com/Hacker0x01/react-datepicker/pull/6346",
+    status: "Open",
+    date: "Dec 2026",
+    note: "Fixes the bug I reported in #6341.",
+    relatedUrl: "https://github.com/Hacker0x01/react-datepicker/issues/6341",
+  },
+  {
+    type: "issue",
+    repo: "Hacker0x01/react-datepicker",
+    repoUrl: "https://github.com/Hacker0x01/react-datepicker",
+    stars: "8.4k",
+    title: "A11y props (aria-describedby etc.) were undefined in customInput",
+    number: 5580,
+    url: "https://github.com/Hacker0x01/react-datepicker/issues/5580",
+    status: "Fixed upstream",
+    date: "Apr 2025",
+    note: "Reported the bug and proposed the fix in the thread; shipped in maintainer PR #6056 (Nov 2025).",
+    relatedUrl: "https://github.com/Hacker0x01/react-datepicker/pull/6056",
   },
 ];
 
@@ -322,4 +381,4 @@ const projects = [
   // },
 ];
 
-export { services, technologies, experiences, testimonials, projects };
+export { skills, experiences, testimonials, openSource, projects };
