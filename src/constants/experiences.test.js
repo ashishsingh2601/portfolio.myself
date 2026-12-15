@@ -8,9 +8,9 @@ describe("experiences", () => {
     expect(experiences.map((c) => c.company)).toEqual(["Salesforce", "Informatica", "Paytm", "JWilliamson.INC"]);
   });
 
-  it("keeps the unconfirmed Salesforce title and dates as explicit TBDs", () => {
+  it("has the Salesforce role as current from Mar 2026", () => {
     const [role] = company("Salesforce").roles;
-    expect([role.title, role.start, role.end]).toEqual(["TBD", "TBD", "TBD"]);
+    expect([role.start, role.end]).toEqual(["2026-03", "present"]);
   });
 
   it("states the Salesforce outcomes with the exact figures given", () => {
@@ -34,9 +34,9 @@ describe("experiences", () => {
     expect(company("Informatica").roles[0].tech).toEqual(["Jest", "React Testing Library", "Playwright", "Evinced", "Storybook", "Web Components", "Docker"]);
   });
 
-  it("has the Informatica role with an unconfirmed end date", () => {
+  it("has the Informatica role ending Feb 2026", () => {
     const [role] = company("Informatica").roles;
-    expect(role).toMatchObject({ title: "Software Engineer", start: "2024-06", end: "TBD" });
+    expect(role).toMatchObject({ title: "Software Engineer", start: "2024-06", end: "2026-02" });
     const text = role.points.join(" ");
     for (const fact of ["60+", "132-file", "Evinced", "Storybook MDX", "80-line"]) expect(text, fact).toContain(fact);
   });
@@ -61,8 +61,9 @@ describe("experiences", () => {
     expect(experiences.filter((c) => c.earlier).map((c) => c.company)).toEqual(["JWilliamson.INC"]);
   });
 
-  it("marks no role as present while dates are unconfirmed", () => {
-    for (const c of experiences) for (const r of c.roles) expect(r.end).not.toBe("present");
+  it("marks only the Salesforce role as present", () => {
+    const current = experiences.flatMap((c) => c.roles.filter((r) => r.end === "present").map(() => c.company));
+    expect(current).toEqual(["Salesforce"]);
   });
 
   it("gives every company a logo", () => {
