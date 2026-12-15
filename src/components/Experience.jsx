@@ -6,6 +6,9 @@ import { experiences } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { textVariant } from "../utils/motion";
 import { companyRange, duration, formatRange, progressionLabel } from "../utils/experience";
+import { splitEmphasis } from "../utils/emphasis";
+
+const VISIBLE_POINTS = 4;
 
 const Chevron = ({ open }) => (
   <svg
@@ -31,6 +34,69 @@ const TechChips = ({ tech }) =>
       ))}
     </ul>
   ) : null;
+
+// Bullet text with **metrics** emphasised.
+const Emphasised = ({ text }) =>
+  splitEmphasis(text).map((seg, i) =>
+    seg.strong ? (
+      <strong key={i} className='font-semibold text-white'>
+        {seg.text}
+      </strong>
+    ) : (
+      seg.text
+    )
+  );
+
+// Headline numbers for a role, as compact stat tiles.
+const ImpactTiles = ({ impact }) =>
+  impact?.length ? (
+    <dl className='mt-1 mb-4 grid grid-cols-2 lg:grid-cols-4 gap-2.5'>
+      {impact.map(({ value, label }) => (
+        <div
+          key={label}
+          className='rounded-xl bg-white/[0.03] ring-1 ring-white/10 px-3 py-2.5 hover:ring-[#915EFF]/50 transition'
+        >
+          <dt className='sr-only'>{label}</dt>
+          <dd className='text-[20px] sm:text-[22px] font-bold leading-tight bg-gradient-to-r from-[#00cea8] to-[#bf61ff] bg-clip-text text-transparent'>
+            {value}
+          </dd>
+          <dd aria-hidden='true' className='mt-0.5 text-[12px] leading-snug text-secondary'>
+            {label}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  ) : null;
+
+const Points = ({ points }) => {
+  const [all, setAll] = useState(false);
+  const listId = useId();
+  // Hiding a single bullet behind a button isn't worth the click.
+  const hidden = points.length - VISIBLE_POINTS >= 2 ? points.length - VISIBLE_POINTS : 0;
+  const shown = all || hidden <= 0 ? points : points.slice(0, VISIBLE_POINTS);
+  return (
+    <>
+      <ul id={listId} className='list-disc ml-5 space-y-2 marker:text-[#915EFF]'>
+        {shown.map((p, i) => (
+          <li key={i} className='text-white-100/90 text-[14.5px] leading-relaxed pl-1'>
+            <Emphasised text={p} />
+          </li>
+        ))}
+      </ul>
+      {hidden > 0 && (
+        <button
+          type='button'
+          onClick={() => setAll((v) => !v)}
+          aria-expanded={all}
+          aria-controls={listId}
+          className='mt-2 ml-5 text-[13px] font-semibold text-[#b794ff] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#915EFF] rounded'
+        >
+          {all ? "Show less" : `Show ${hidden} more`}
+        </button>
+      )}
+    </>
+  );
+};
 
 const DateMeta = ({ start, end, className = "" }) => {
   const span = duration(start, end);
@@ -70,13 +136,8 @@ const Role = ({ role, defaultOpen, collapsible }) => {
 
   const body = (
     <div className='pt-3'>
-      <ul className='list-disc ml-5 space-y-1.5 marker:text-[#915EFF]'>
-        {role.points.map((p, i) => (
-          <li key={i} className='text-white-100/90 text-[14.5px] leading-relaxed pl-1'>
-            {p}
-          </li>
-        ))}
-      </ul>
+      <ImpactTiles impact={role.impact} />
+      <Points points={role.points} />
       <TechChips tech={role.tech} />
     </div>
   );

@@ -31,7 +31,7 @@ import jobit from "./jobit.png";
 import tripguide from "./tripguide.png";
 import ashishResume from "./_ashish_singh_resume_new.pdf"
 // TODO(ashish): replace with your photo (square image works best), keep the export name.
-import heroImage from "./avatar-placeholder.svg";
+import heroImage from "./ashish.jpg";
 import loosequadImg from "./projects/loosequad.jpg";
 import clearconnectImg from "./projects/clearconnect.jpg";
 import foodifyImg from "./projects/foodify.jpg";
