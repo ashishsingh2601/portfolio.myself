@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Tilt from "react-parallax-tilt";
 import { motion, useReducedMotion } from "framer-motion";
 
@@ -7,6 +7,7 @@ import { github } from "../assets";
 import { SectionWrapper } from "../hoc";
 import { projects } from "../constants";
 import { fadeIn, textVariant } from "../utils/motion";
+import { fetchTotalDownloads, downloadsLabel } from "../utils/npmDownloads";
 
 const ArrowIcon = () => (
   <svg viewBox='0 0 20 20' fill='currentColor' aria-hidden='true' className='w-4 h-4'>
@@ -21,8 +22,29 @@ const NpmIcon = () => (
   </svg>
 );
 
-const ProjectCard = ({ index, name, kind, description, image, liveUrl, codeUrl, npmUrl, stat, highlights, tech }) => {
+// Shows the fallback right away, then swaps in npm's live total if it arrives
+// within 6s. Any failure keeps the fallback.
+const useLiveStat = (fallback, npmDownloads) => {
+  const [stat, setStat] = useState(fallback);
+  useEffect(() => {
+    if (!npmDownloads) return undefined;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    fetchTotalDownloads(npmDownloads.package, npmDownloads.since, { signal: controller.signal })
+      .then((total) => setStat(downloadsLabel(total)))
+      .catch(() => {})
+      .finally(() => clearTimeout(timer));
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [npmDownloads]);
+  return stat;
+};
+
+const ProjectCard = ({ index, name, kind, description, image, liveUrl, codeUrl, npmUrl, stat: fallbackStat, npmDownloads, highlights, tech }) => {
   const reduce = useReducedMotion();
+  const stat = useLiveStat(fallbackStat, npmDownloads);
 
   return (
     <motion.div variants={fadeIn("up", "spring", index * 0.2, 0.75)} className='h-full'>

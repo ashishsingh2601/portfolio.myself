@@ -21,7 +21,8 @@ describe("projects", () => {
     expect(byName("loosequad").npmUrl).toBe("https://www.npmjs.com/package/loosequad");
   });
 
-  it("states loosequad downloads as the verified total, not a weekly rate", () => {
+  it("fetches loosequad's total downloads live, falling back to the verified count", () => {
+    expect(byName("loosequad").npmDownloads).toEqual({ package: "loosequad", since: "2026-12-04" });
     expect(byName("loosequad").stat).toBe("590+ npm downloads");
   });
 
