@@ -23,10 +23,10 @@ const Hero = () => {
               Hey, I'm <span className='text-[#915EFF] whitespace-nowrap'>Ashish Singh</span>
             </h1>
 
-            <p
-              className={`${styles.heroSubText} mt-4 min-h-[2.5em] text-white-100`}
-              aria-label='Software Engineer who loves exploring new tech and building software'
-            >
+            <p className={`${styles.heroSubText} mt-4 min-h-[2.5em] text-white-100`}>
+              <span className="sr-only">
+                Software Engineer who loves exploring new tech and building software
+              </span>
               <TypeAnimation
                 sequence={[
                   "I am a Software Engineer",

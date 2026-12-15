@@ -11,6 +11,8 @@ import {
   validateContactForm,
   getEmailConfig,
   buildTemplateParams,
+  statusMessage,
+  statusAfterEdit,
 } from "../utils/contact";
 
 const EMPTY_FORM = { name: "", email: "", message: "" };
@@ -50,6 +52,7 @@ const Contact = () => {
   const handleChange = ({ target: { name, value } }) => {
     setForm((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: undefined }));
+    setStatus(statusAfterEdit);
   };
 
   const handleSubmit = async (e) => {
@@ -83,6 +86,7 @@ const Contact = () => {
   };
 
   const sending = status === "sending";
+  const message = statusMessage(status);
 
   return (
     <div className='xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden'>
@@ -148,15 +152,16 @@ const Contact = () => {
               {sending ? "Sending…" : "Send message"}
             </button>
 
-            <p aria-live='polite' className='text-sm'>
-              {status === "sent" && (
-                <span className='text-green-400'>
-                  Thanks! Your message is on its way. I'll get back to you soon.
-                </span>
-              )}
-              {(status === "error" || status === "unconfigured") && (
-                <span className='text-red-400'>
-                  Couldn't send right now. Email me directly at <MailLink />.
+            <p aria-live="polite" className="text-sm">
+              {message && (
+                <span className={message.tone === "success" ? "text-green-400" : "text-red-400"}>
+                  {message.text}
+                  {message.tone === "error" && (
+                    <>
+                      {" "}
+                      <MailLink />.
+                    </>
+                  )}
                 </span>
               )}
             </p>

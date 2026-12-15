@@ -50,3 +50,19 @@ export function buildTemplateParams({ name, email, message }) {
     to_email: CONTACT_EMAIL,
   };
 }
+
+const STATUS_MESSAGES = {
+  sent: { tone: "success", text: "Thanks! Your message is on its way. I'll get back to you soon." },
+  error: { tone: "error", text: "Couldn't send right now. Email me directly at" },
+  unconfigured: { tone: "error", text: "The form isn't set up yet. Email me directly at" },
+};
+
+// Message shown under the form for a status, or null when there is nothing to say.
+export function statusMessage(status) {
+  return STATUS_MESSAGES[status] ?? null;
+}
+
+// Editing the form clears a finished result so stale messages don't linger.
+export function statusAfterEdit(status) {
+  return status in STATUS_MESSAGES ? "idle" : status;
+}
