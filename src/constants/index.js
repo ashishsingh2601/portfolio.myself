@@ -275,7 +275,9 @@ const projects = [
     liveUrl: "https://ashishsingh2601.github.io/loosequad/",
     codeUrl: "https://github.com/ashishsingh2601/loosequad",
     npmUrl: "https://www.npmjs.com/package/loosequad",
+    // Fallback until the live total from npm arrives (or if npm is unreachable).
     stat: "590+ npm downloads",
+    npmDownloads: { package: "loosequad", since: "2026-12-04" },
     highlights: ["Spatial indexing", "O(1) moves", "Benchmarked vs d3-quadtree", "Zero dependencies"],
     tech: ["TypeScript", "Vitest", "tsup", "Biome"],
   },
