@@ -41,3 +41,28 @@ The site used to deploy on Vercel. Nothing in the code depends on it any more, b
 Vercel GitHub app keeps trying to build on every push until it is removed: in the Vercel
 dashboard, delete (or disconnect Git from) the projects `portfolio-myself-olmp` and
 `portfolio-myself-2vee-gn4n`.
+
+## Contact form (EmailJS)
+
+The form sends through [EmailJS](https://www.emailjs.com/) from the browser. Messages go
+to the address in `CONTACT_EMAIL` (`src/utils/contact.js`). If the keys are missing or a
+send fails, the form shows a direct email link instead.
+
+### Setting up the EmailJS account
+
+1. Sign up at emailjs.com with the inbox that should receive messages.
+2. **Email Services → Add New Service → Gmail**, connect that inbox. Copy the **Service ID**.
+3. **Email Templates → Create New Template**:
+   - **To Email:** the receiving inbox (or `{{to_email}}`)
+   - **Reply To:** `{{reply_to}}`
+   - **Subject:** e.g. `Portfolio message from {{from_name}}`
+   - **Body:** uses `{{from_name}}`, `{{from_email}}`, `{{message}}`
+
+   Save and copy the **Template ID**.
+4. **Account → General**: copy the **Public Key**.
+5. Optional: **Account → Security → allowed domains**: add `ashishsingh2601.github.io`
+   (and `localhost` for local testing). If this list is on and the domain is missing,
+   every send is rejected.
+6. Put the three values in:
+   - a local `.env` (copy `.env.example`) to test with `npm run dev`
+   - the three GitHub Actions secrets listed under Deployment.
