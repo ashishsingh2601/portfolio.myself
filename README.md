@@ -42,6 +42,23 @@ Vercel GitHub app keeps trying to build on every push until it is removed: in th
 dashboard, delete (or disconnect Git from) the projects `portfolio-myself-olmp` and
 `portfolio-myself-2vee-gn4n`.
 
+## Open Source section (updates itself)
+
+A daily CI run (04:23 UTC) fetches public PRs and issues authored by
+`ashishsingh2601` since 2025-01-01 in repos he doesn't own, plus the
+organisations behind them and his **public** org memberships, and writes
+`src/data/openSource.json`. It deploys only if that data changed. Pushes
+and manual runs refresh it too.
+
+- Change what's tracked, add curated notes, or list comment-thread
+  contributions in `src/config/openSource.js`.
+- Refresh the committed snapshot locally: `node scripts/fetch-open-source.mjs`
+  (uses `gh auth token`).
+- Org memberships only show if public: org page → People → your name →
+  visibility **Public**.
+- GitHub pauses scheduled runs after 60 days with no commits; any push, or
+  "Run workflow" in the Actions tab, resumes them.
+
 ## Contact form (EmailJS)
 
 The form sends through [EmailJS](https://www.emailjs.com/) from the browser. Messages go

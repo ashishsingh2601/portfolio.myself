@@ -190,3 +190,33 @@ describe("buildOpenSourceData", () => {
     ]);
   });
 });
+
+import { validateOpenSourceData } from "./build-data.mjs";
+import snapshot from "../../src/data/openSource.json";
+
+describe("validateOpenSourceData", () => {
+  const card = snapshot.contributions[0];
+  const withCard = (patch) => ({ ...snapshot, contributions: [{ ...card, ...patch }] });
+
+  it("accepts the committed snapshot", () => {
+    expect(() => validateOpenSourceData(snapshot)).not.toThrow();
+  });
+
+  it("rejects a status the cards have no style for", () => {
+    expect(() => validateOpenSourceData(withCard({ status: "Pending" }))).toThrow(/status/);
+  });
+
+  it("rejects a link that points outside the card's repo", () => {
+    expect(() => validateOpenSourceData(withCard({ url: "https://evil.example/pull/1" }))).toThrow(/url/);
+  });
+
+  it("rejects malformed dates and types", () => {
+    expect(() => validateOpenSourceData(withCard({ date: "2026-12" }))).toThrow(/date/);
+    expect(() => validateOpenSourceData(withCard({ type: "discussion" }))).toThrow(/type/);
+  });
+
+  it("rejects org avatars not served by GitHub", () => {
+    const bad = { ...snapshot, orgs: { ...snapshot.orgs, contributedTo: [{ login: "x", url: "https://github.com/x", avatar: "http://x/a.png" }] } };
+    expect(() => validateOpenSourceData(bad)).toThrow(/avatar/);
+  });
+});

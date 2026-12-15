@@ -93,3 +93,29 @@ export const buildOpenSourceData = ({ user, since, prs, issues, repos, extras, o
     orgs: { contributedTo, memberOf: memberOrgs.map((o) => orgPill(o.login, o.avatar_url)) },
   };
 };
+
+// Statuses the cards have colours for (src/components/OpenSource.jsx).
+export const STATUSES = ["Open", "Merged", "Closed", "Fixed upstream", "Investigated"];
+
+// Guards freshly fetched data before CI writes it and deploys.
+export const validateOpenSourceData = ({ contributions, orgs }) => {
+  const fail = (msg) => {
+    throw new Error(`invalid open-source data: ${msg}`);
+  };
+  for (const c of contributions) {
+    const where = `${c.repo}#${c.number}`;
+    if (!["pr", "issue"].includes(c.type)) fail(`${where} type "${c.type}"`);
+    if (!/^[\w.-]+\/[\w.-]+$/.test(c.repo) || c.repoUrl !== `https://github.com/${c.repo}`) fail(`${where} repo`);
+    if (!c.url.startsWith(`${c.repoUrl}/`)) fail(`${where} url "${c.url}"`);
+    if (c.relatedUrl && !c.relatedUrl.startsWith("https://github.com/")) fail(`${where} relatedUrl`);
+    if (!STATUSES.includes(c.status)) fail(`${where} status "${c.status}"`);
+    if (!/^[A-Z][a-z]{2} \d{4}$/.test(c.date)) fail(`${where} date "${c.date}"`);
+    if (!/^\d+(\.\d)?k?$/.test(c.stars)) fail(`${where} stars "${c.stars}"`);
+    if (!Number.isInteger(c.number) || !c.title) fail(`${where} number/title`);
+  }
+  for (const o of [...orgs.contributedTo, ...orgs.memberOf]) {
+    if (o.url !== `https://github.com/${o.login}`) fail(`org ${o.login} url`);
+    if (!o.avatar.startsWith("https://avatars.githubusercontent.com/")) fail(`org ${o.login} avatar`);
+  }
+  return true;
+};

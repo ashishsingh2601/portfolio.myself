@@ -10,7 +10,7 @@
 
 import { execSync } from "node:child_process";
 import { appendFileSync, writeFileSync } from "node:fs";
-import { buildOpenSourceData } from "./open-source/build-data.mjs";
+import { buildOpenSourceData, validateOpenSourceData } from "./open-source/build-data.mjs";
 import { GITHUB_USER, SINCE, OVERRIDES, EXTRAS } from "../src/config/openSource.js";
 
 const OUT = new URL("../src/data/openSource.json", import.meta.url);
@@ -50,6 +50,7 @@ const main = async () => {
   const repos = Object.fromEntries(await Promise.all([...repoNames].map(async (name) => [name, await gh(`repos/${name}`)])));
 
   const data = buildOpenSourceData({ user: GITHUB_USER, since: SINCE, prs, issues, repos, extras, overrides: OVERRIDES, memberOrgs });
+  validateOpenSourceData(data);
   const json = `${JSON.stringify(data, null, 2)}\n`;
   writeFileSync(OUT, json);
   console.log(`open-source: ${data.contributions.length} contributions, contributed to ${data.orgs.contributedTo.map((o) => o.login).join(", ") || "none"}, member of ${data.orgs.memberOf.map((o) => o.login).join(", ") || "none (public)"}`);
