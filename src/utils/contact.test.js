@@ -4,6 +4,8 @@ import {
   validateContactForm,
   getEmailConfig,
   buildTemplateParams,
+  statusMessage,
+  statusAfterEdit,
 } from "./contact";
 
 const valid = { name: "Jo", email: "jo@x.io", message: "Hello there, Ashish!" };
@@ -82,5 +84,46 @@ describe("buildTemplateParams", () => {
 describe("CONTACT_EMAIL", () => {
   it("is the inbox from the spec", () => {
     expect(CONTACT_EMAIL).toBe("iashishishere@gmail.com");
+  });
+});
+
+describe("statusMessage", () => {
+  it("returns nothing while idle or sending", () => {
+    expect(statusMessage("idle")).toBeNull();
+    expect(statusMessage("sending")).toBeNull();
+  });
+
+  it("says the form is not set up when keys are missing, not that sending failed", () => {
+    expect(statusMessage("unconfigured")).toEqual({
+      tone: "error",
+      text: "The form isn't set up yet. Email me directly at",
+    });
+  });
+
+  it("reports a real send failure", () => {
+    expect(statusMessage("error")).toEqual({
+      tone: "error",
+      text: "Couldn't send right now. Email me directly at",
+    });
+  });
+
+  it("confirms a sent message", () => {
+    expect(statusMessage("sent")).toEqual({
+      tone: "success",
+      text: "Thanks! Your message is on its way. I'll get back to you soon.",
+    });
+  });
+});
+
+describe("statusAfterEdit", () => {
+  it("clears a finished result once the visitor edits again", () => {
+    expect(statusAfterEdit("sent")).toBe("idle");
+    expect(statusAfterEdit("error")).toBe("idle");
+    expect(statusAfterEdit("unconfigured")).toBe("idle");
+  });
+
+  it("leaves idle and sending alone", () => {
+    expect(statusAfterEdit("idle")).toBe("idle");
+    expect(statusAfterEdit("sending")).toBe("sending");
   });
 });
