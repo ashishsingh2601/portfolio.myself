@@ -127,14 +127,14 @@ const Navbar = () => {
           {navLinks.map((nav) =>
             nav.title === "Resume" ? (
               <li className="hover:text-white text-[18px] font-medium cursor-pointer text-red-600">
-                <Link
-                  to={ashishResume}
+                <a
+                  href={ashishResume}
                   download="AshishSingh_Resume"
                   target="_blank"
                   rel="noreferrer"
                 >
                   Resume
-                </Link>
+                </a>
               </li>
             ) : (
               <li
