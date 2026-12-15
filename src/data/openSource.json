@@ -1,0 +1,68 @@
+{
+  "contributions": [
+    {
+      "type": "pr",
+      "repo": "apache/airflow",
+      "repoUrl": "https://github.com/apache/airflow",
+      "stars": "48k",
+      "title": "Keep polling trigger data after a network or server error",
+      "number": 78870,
+      "url": "https://github.com/apache/airflow/pull/78870",
+      "status": "Open",
+      "date": "Dec 2026"
+    },
+    {
+      "type": "pr",
+      "repo": "Hacker0x01/react-datepicker",
+      "repoUrl": "https://github.com/Hacker0x01/react-datepicker",
+      "stars": "8.4k",
+      "title": "fix: keep datepicker popper inside the viewport on narrow screens",
+      "number": 6346,
+      "url": "https://github.com/Hacker0x01/react-datepicker/pull/6346",
+      "status": "Open",
+      "date": "Dec 2026",
+      "note": "Fixes the bug I reported in #6341.",
+      "relatedUrl": "https://github.com/Hacker0x01/react-datepicker/issues/6341"
+    },
+    {
+      "type": "issue",
+      "repo": "Hacker0x01/react-datepicker",
+      "repoUrl": "https://github.com/Hacker0x01/react-datepicker",
+      "stars": "8.4k",
+      "title": "WCAG. Announce a position of an element instead of a date in Windows 11",
+      "number": 5650,
+      "url": "https://github.com/Hacker0x01/react-datepicker/issues/5650",
+      "status": "Investigated",
+      "date": "Jun 2025",
+      "note": "Reproduced across NVDA and VoiceOver, traced the bug to how Windows Narrator reads the calendar grid, and shared workarounds."
+    },
+    {
+      "type": "issue",
+      "repo": "Hacker0x01/react-datepicker",
+      "repoUrl": "https://github.com/Hacker0x01/react-datepicker",
+      "stars": "8.4k",
+      "title": "A11y Props (`aria-describedby` etc.) yield `undefined` in customInput's element",
+      "number": 5580,
+      "url": "https://github.com/Hacker0x01/react-datepicker/issues/5580",
+      "status": "Fixed upstream",
+      "date": "Apr 2025",
+      "note": "Reported the bug and proposed the fix in the thread; shipped in maintainer PR #6056 (Nov 2025).",
+      "relatedUrl": "https://github.com/Hacker0x01/react-datepicker/pull/6056"
+    }
+  ],
+  "orgs": {
+    "contributedTo": [
+      {
+        "login": "apache",
+        "url": "https://github.com/apache",
+        "avatar": "https://avatars.githubusercontent.com/u/47359?v=4&s=64"
+      },
+      {
+        "login": "Hacker0x01",
+        "url": "https://github.com/Hacker0x01",
+        "avatar": "https://avatars.githubusercontent.com/u/3014877?v=4&s=64"
+      }
+    ],
+    "memberOf": []
+  }
+}
