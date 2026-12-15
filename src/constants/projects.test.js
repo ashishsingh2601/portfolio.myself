@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
 import { projects } from "./index";
 
 const byName = (n) => projects.find((p) => p.name === n);
@@ -45,8 +46,22 @@ describe("projects", () => {
   });
 });
 
+// Reads width/height from a baseline or progressive JPEG's SOF marker.
+const jpegSize = (path) => {
+  const b = readFileSync(path);
+  for (let i = 2; i < b.length; ) {
+    const marker = b[i + 1];
+    if (marker >= 0xc0 && marker <= 0xc2) return { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) };
+    i += 2 + b.readUInt16BE(i + 2);
+  }
+  throw new Error("no SOF in " + path);
+};
+
 describe("project previews", () => {
-  it("frames each screenshot on its most important part", () => {
-    expect(projects.map((p) => p.imagePosition)).toEqual(["top", "center", "15% 50%"]);
+  it("are exactly 3:2 so the card shows each one whole, uncropped", () => {
+    for (const n of ["loosequad", "clearconnect", "foodify"]) {
+      const { w, h } = jpegSize(`src/assets/projects/${n}.jpg`);
+      expect(Math.abs(w / h - 1.5), `${n} ${w}x${h}`).toBeLessThan(0.01);
+    }
   });
 });

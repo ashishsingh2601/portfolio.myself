@@ -21,7 +21,7 @@ const NpmIcon = () => (
   </svg>
 );
 
-const ProjectCard = ({ index, name, kind, description, image, imagePosition, liveUrl, codeUrl, npmUrl, stat, highlights, tech }) => {
+const ProjectCard = ({ index, name, kind, description, image, liveUrl, codeUrl, npmUrl, stat, highlights, tech }) => {
   const reduce = useReducedMotion();
 
   return (
@@ -39,29 +39,26 @@ const ProjectCard = ({ index, name, kind, description, image, imagePosition, liv
           target='_blank'
           rel='noreferrer'
           aria-label={`Open ${name} live`}
-          className='block w-full aspect-[3/2] overflow-hidden rounded-xl ring-1 ring-white/10 group-hover:ring-white/25 bg-black-200 transition'
+          className='relative block w-full aspect-[3/2] overflow-hidden rounded-xl ring-1 ring-white/10 group-hover:ring-white/25 bg-black-200 transition'
         >
           <img
             src={image}
             alt={`${name} landing page`}
             loading='lazy'
-            style={{ objectPosition: imagePosition }}
             className='w-full h-full object-cover'
           />
-        </a>
-
-        <div className='mt-4 flex flex-wrap items-center gap-2'>
-          <span className='rounded-full bg-primary px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white-100 ring-1 ring-white/10'>
+          {/* Solid backgrounds keep the pills readable over light screenshots */}
+          <span className='absolute top-3 left-3 rounded-full bg-primary px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white-100 ring-1 ring-white/10 shadow-md'>
             {kind}
           </span>
           {stat && (
-            <span className='rounded-full bg-[#022c22] px-2.5 py-1 text-[11px] font-semibold text-[#a7f3d0] ring-1 ring-[#34d399]/40'>
+            <span className='absolute top-3 right-3 rounded-full bg-[#022c22] px-2.5 py-1 text-[11px] font-semibold text-[#a7f3d0] ring-1 ring-[#34d399]/40 shadow-md'>
               {stat}
             </span>
           )}
-        </div>
+        </a>
 
-        <div className='mt-3'>
+        <div className='mt-5'>
           <h3 className='text-white font-bold text-[22px]'>{name}</h3>
           <p className='mt-2 text-secondary text-[14.5px] leading-relaxed'>{description}</p>
         </div>
