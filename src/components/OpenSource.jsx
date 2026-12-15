@@ -3,18 +3,20 @@ import { motion } from "framer-motion";
 
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
-import { openSource } from "../constants";
+import { openSource, openSourceOrgs } from "../constants";
 import { fadeIn, textVariant } from "../utils/motion";
 
 const STATUS_STYLES = {
   Open: "text-emerald-300 bg-emerald-400/10 ring-emerald-400/30",
   Merged: "text-violet-300 bg-violet-400/10 ring-violet-400/30",
   "Fixed upstream": "text-sky-300 bg-sky-400/10 ring-sky-400/30",
+  Investigated: "text-amber-300 bg-amber-400/10 ring-amber-400/30",
+  Closed: "text-slate-300 bg-slate-400/10 ring-slate-400/30",
 };
 
 const GROUPS = [
   { type: "pr", label: "Pull requests" },
-  { type: "issue", label: "Issues & proposed fixes" },
+  { type: "issue", label: "Issues & investigations" },
 ];
 
 const ExternalIcon = () => (
@@ -23,6 +25,43 @@ const ExternalIcon = () => (
     <path d='M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z' />
   </svg>
 );
+
+// GitHub titles use `backticks` for code; render those parts as <code>.
+const Title = ({ text }) =>
+  text.split(/(`[^`]+`)/).map((part, i) =>
+    part.startsWith("`") && part.endsWith("`") && part.length > 2 ? (
+      <code key={i} className='font-mono text-[0.88em] text-violet-200 bg-white/5 rounded px-1'>
+        {part.slice(1, -1)}
+      </code>
+    ) : (
+      part
+    )
+  );
+
+const OrgPill = ({ login, url, avatar }) => (
+  <li>
+    <a
+      href={url}
+      target='_blank'
+      rel='noreferrer'
+      className='inline-flex items-center gap-2 rounded-full bg-white/[0.03] py-1 pl-1 pr-3 text-[13px] text-secondary ring-1 ring-white/10 hover:text-white hover:ring-white/25 transition'
+    >
+      <img src={avatar} alt='' width='20' height='20' loading='lazy' className='w-5 h-5 rounded-full bg-white/10' />@{login}
+    </a>
+  </li>
+);
+
+const OrgRow = ({ label, orgs }) =>
+  orgs.length ? (
+    <div className='flex flex-wrap items-center gap-x-3 gap-y-2'>
+      <span className='text-[13px] text-secondary/80 w-full sm:w-[100px] shrink-0'>{label}</span>
+      <ul className='flex flex-wrap gap-2' aria-label={label}>
+        {orgs.map((o) => (
+          <OrgPill key={o.login} {...o} />
+        ))}
+      </ul>
+    </div>
+  ) : null;
 
 const ContributionCard = ({ index, type, repo, repoUrl, stars, title, number, url, status, date, note, relatedUrl }) => (
   <motion.article
@@ -48,7 +87,7 @@ const ContributionCard = ({ index, type, repo, repoUrl, stars, title, number, ur
 
     <h3 className='text-white text-[18px] sm:text-[19px] font-semibold leading-snug break-words'>
       <a href={url} target='_blank' rel='noreferrer' className='hover:underline underline-offset-4'>
-        {title}
+        <Title text={title} />
       </a>
     </h3>
 
@@ -97,6 +136,11 @@ const OpenSource = () => {
       >
         Bugs I've reported and fixes I've contributed to open-source projects.
       </motion.p>
+
+      <motion.div variants={fadeIn("", "", 0.15, 1)} className='mt-5 flex flex-col gap-3'>
+        <OrgRow label='Contributed to' orgs={openSourceOrgs.contributedTo} />
+        <OrgRow label='Member of' orgs={openSourceOrgs.memberOf} />
+      </motion.div>
 
       {GROUPS.map(({ type, label }) => {
         const items = openSource.filter((c) => c.type === type);

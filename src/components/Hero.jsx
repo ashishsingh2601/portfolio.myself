@@ -3,6 +3,7 @@ import { TypeAnimation } from "react-type-animation";
 
 import { styles } from "../styles";
 import { heroImage } from "../assets";
+import { profile } from "../constants";
 import SocialLinks from "./SocialLinks";
 
 const Hero = () => {
@@ -24,20 +25,9 @@ const Hero = () => {
             </h1>
 
             <p className={`${styles.heroSubText} mt-4 min-h-[2.5em] text-white-100`}>
-              <span className="sr-only">
-                Software Engineer who loves exploring new tech and building software
-              </span>
+              <span className='sr-only'>{profile.phrasesSr}</span>
               <TypeAnimation
-                sequence={[
-                  "I am a Software Engineer",
-                  1500,
-                  "I am a Learner",
-                  1500,
-                  "Who loves exploring new tech",
-                  1500,
-                  "Who is passionate about building software",
-                  1500,
-                ]}
+                sequence={profile.phrases.flatMap((p) => [p, 1800])}
                 speed={60}
                 deletionSpeed={75}
                 repeat={Infinity}
