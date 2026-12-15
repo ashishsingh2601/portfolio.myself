@@ -5,7 +5,7 @@ import { styles } from "../styles";
 import { navLinks } from "../constants";
 import { logo, menu, close } from "../assets";
 import {
-  twitterSvg,
+  xSvg,
   mediumSvg,
   linkedInSvg,
   githubSvg,
@@ -54,12 +54,11 @@ const Navbar = () => {
           <div className="item mx-3">
             <button>
               <a
-                href="https://twitter.com/echtcipher"
-                xlink:href="https://twitter.com/echtcipher"
+                href="https://x.com/echtcipher"
               >
                 <img
-                  src={twitterSvg}
-                  alt="twitter"
+                  src={xSvg}
+                  alt="X"
                   className="w-9 h-9 object-contain fill-white bg-color-white"
                 />
               </a>

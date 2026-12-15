@@ -15,14 +15,14 @@ import {
   git,
   figma,
   docker,
-  jobit,
-  tripguide,
   threejs,
   paytm,
   jwilliamson,
   threadIt,
   golang,
-  clearConnect
+  clearConnect,
+  infa,
+  salesforce,
 } from "../assets";
 
 
@@ -45,33 +45,6 @@ export const navLinks = [
   {
     id: "contact",
     title: "Contact",
-  },
-];
-
-const services = [
-  {
-    title: "Web Developer",
-  },
-  {
-    title: "Coding Mentor",
-  },
-  {
-    title: "Aspiring Full Stack Developer",
-  },
-  {
-    title: "Content Creator / Blog Writer",
-  },
-  {
-    title: "Competitive Programmer",
-  },
-  {
-    title: "Open Source Contributor",
-  },
-  {
-    title: "Blockchain Enthusiast",
-  },
-  {
-    title: "AI Enthusiast",
   },
 ];
 
@@ -135,18 +108,39 @@ const technologies = [
 ];
 
 const experiences = [
+  // TODO(ashish): replace placeholders with the real Salesforce title, start date and highlights.
   {
-    title: "Web Development Intern",
-    company_name: "JWilliamson.INC",
-    icon: jwilliamson,
+    title: "TBD",
+    company_name: "Salesforce",
+    icon: salesforce,
+    iconBg: "#ffffff",
+    date: "TBD",
+    points: ["TBD"],
+  },
+  // TODO(ashish): fill in the Informatica end date and more highlights.
+  {
+    title: "Software Engineer",
+    company_name: "Informatica",
+    icon: infa,
     iconBg: "#383E56",
-    date: "March 2021 - July 2021",
+    date: "June 2024 - TBD",
     points: [
-      "UI Development: React.js, AntDesign",
-      "Twitch Extention Development: React.js, Node.js, Express.js, Twitch Developer Rig, Ngrok",
-      "Built Discord Bots: Using Python",
-      "Worked With AWS",
-      "Got familiar with Docker, K8S Architecture and workflow"
+      "Contributing to Informatica's Design System 'Droplets'",
+    ],
+  },
+  {
+    title: "Software Engineer",
+    company_name: "Paytm",
+    icon: paytm,
+    iconBg: "#383E56",
+    date: "July 2022 - May 2024",
+    points: [
+      "Working on NAGAD Wallet project",
+      "Build Complex modules like USER TYPE, Cashback Reversal, Limit Heads, Onboarding logic and components",
+      "Wrote validations with all the edge cases",
+      "Wrote readable, resusable code",
+      "Built common components that are used throughout the application",
+      "Tech Used: React.js, TypeScript, Material UI, Redux, React Hook Form",
     ],
   },
   {
@@ -161,21 +155,19 @@ const experiences = [
     ]
   },
   {
-    title: "Software Engineer",
-    company_name: "Paytm",
-    icon: paytm,
+    title: "Web Development Intern",
+    company_name: "JWilliamson.INC",
+    icon: jwilliamson,
     iconBg: "#383E56",
-    date: "July 2022 - Present",
+    date: "March 2021 - July 2021",
     points: [
-      "Working on NAGAD Wallet project",
-      "Build Complex modules like USER TYPE, Cashback Reversal, Limit Heads, Onboarding logic and components",
-      "Wrote validations with all the edge cases",
-      "Wrote readable, resusable code",
-      "Built common components that are used throughout the application",
-      "Tech Used: React.js, TypeScript, Material UI, Redux, React Hook Form",
+      "UI Development: React.js, AntDesign",
+      "Twitch Extention Development: React.js, Node.js, Express.js, Twitch Developer Rig, Ngrok",
+      "Built Discord Bots: Using Python",
+      "Worked With AWS",
+      "Got familiar with Docker, K8S Architecture and workflow"
     ],
   },
-  
 ];
 
 const testimonials = [
@@ -322,4 +314,4 @@ const projects = [
   // },
 ];
 
-export { services, technologies, experiences, testimonials, projects };
+export { technologies, experiences, testimonials, projects };
