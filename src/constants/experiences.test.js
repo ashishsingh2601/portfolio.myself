@@ -10,7 +10,7 @@ describe("experiences", () => {
 
   it("has the Salesforce role as current from Mar 2026", () => {
     const [role] = company("Salesforce").roles;
-    expect([role.start, role.end]).toEqual(["2026-03", "present"]);
+    expect([role.title, role.start, role.end]).toEqual(["Software Engineer", "2026-03", "present"]);
   });
 
   it("states the Salesforce outcomes with the exact figures given", () => {

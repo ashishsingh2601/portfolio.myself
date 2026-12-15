@@ -144,14 +144,13 @@ const profile = {
 };
 
 const experiences = [
-  // TODO(ashish): confirm the Salesforce job title.
   {
     company: "Salesforce",
     logo: salesforce,
     logoBg: "#ffffff",
     roles: [
       {
-        title: "TBD",
+        title: "Software Engineer",
         start: "2026-03",
         end: "present",
         impact: [
