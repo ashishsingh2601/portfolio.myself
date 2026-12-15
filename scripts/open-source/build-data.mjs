@@ -119,3 +119,15 @@ export const validateOpenSourceData = ({ contributions, orgs }) => {
   }
   return true;
 };
+
+// Public memberships (from the API) plus ones listed in the config, for
+// memberships GitHub keeps private. Public first; duplicates dropped.
+export const mergeMemberOrgs = (publicOrgs, listedOrgs) => {
+  const seen = new Set();
+  return [...publicOrgs, ...listedOrgs].filter((o) => {
+    const key = o.login.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+};

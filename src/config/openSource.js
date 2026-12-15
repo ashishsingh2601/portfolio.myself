@@ -6,6 +6,11 @@ export const GITHUB_USER = "ashishsingh2601";
 // PRs and issues created before this are left out (student-era work).
 export const SINCE = "2025-01-01";
 
+// Organisations you're a member of. GitHub only shows memberships set to
+// Public, so private ones are listed here (name and avatar are still fetched
+// from GitHub). Public memberships are picked up automatically.
+export const MEMBER_ORGS = ["fossasia", "OpnTec"];
+
 // Curated text that GitHub can't know, keyed by the contribution's URL.
 export const OVERRIDES = {
   "https://github.com/Hacker0x01/react-datepicker/issues/5580": {

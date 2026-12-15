@@ -10,8 +10,8 @@
 
 import { execSync } from "node:child_process";
 import { appendFileSync, writeFileSync } from "node:fs";
-import { buildOpenSourceData, validateOpenSourceData } from "./open-source/build-data.mjs";
-import { GITHUB_USER, SINCE, OVERRIDES, EXTRAS } from "../src/config/openSource.js";
+import { buildOpenSourceData, mergeMemberOrgs, validateOpenSourceData } from "./open-source/build-data.mjs";
+import { GITHUB_USER, SINCE, MEMBER_ORGS, OVERRIDES, EXTRAS } from "../src/config/openSource.js";
 
 const OUT = new URL("../src/data/openSource.json", import.meta.url);
 
@@ -39,16 +39,18 @@ const apiPathFromUrl = (url) => {
 };
 
 const main = async () => {
-  const [prs, issues, memberOrgs, extras] = await Promise.all([
+  const [prs, issues, publicOrgs, listedOrgs, extras] = await Promise.all([
     search("pr"),
     search("issue"),
     gh(`users/${GITHUB_USER}/orgs`),
+    Promise.all(MEMBER_ORGS.map((login) => gh(`orgs/${login}`))),
     Promise.all(EXTRAS.map(async (extra) => ({ ...extra, raw: await gh(apiPathFromUrl(extra.url)) }))),
   ]);
 
   const repoNames = new Set([...prs, ...issues, ...extras.map((e) => e.raw)].map((i) => i.repository_url.replace("https://api.github.com/repos/", "")));
   const repos = Object.fromEntries(await Promise.all([...repoNames].map(async (name) => [name, await gh(`repos/${name}`)])));
 
+  const memberOrgs = mergeMemberOrgs(publicOrgs, listedOrgs);
   const data = buildOpenSourceData({ user: GITHUB_USER, since: SINCE, prs, issues, repos, extras, overrides: OVERRIDES, memberOrgs });
   validateOpenSourceData(data);
   const json = `${JSON.stringify(data, null, 2)}\n`;

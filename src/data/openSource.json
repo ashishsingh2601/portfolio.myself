@@ -63,6 +63,17 @@
         "avatar": "https://avatars.githubusercontent.com/u/3014877?v=4&s=64"
       }
     ],
-    "memberOf": []
+    "memberOf": [
+      {
+        "login": "fossasia",
+        "url": "https://github.com/fossasia",
+        "avatar": "https://avatars.githubusercontent.com/u/6295529?v=4&s=64"
+      },
+      {
+        "login": "OpnTec",
+        "url": "https://github.com/OpnTec",
+        "avatar": "https://avatars.githubusercontent.com/u/7956151?v=4&s=64"
+      }
+    ]
   }
 }

@@ -54,7 +54,7 @@ const OrgPill = ({ login, url, avatar }) => (
 const OrgRow = ({ label, orgs }) =>
   orgs.length ? (
     <div className='flex flex-wrap items-center gap-x-3 gap-y-2'>
-      <span className='text-[13px] text-secondary/80'>{label}</span>
+      <span className='text-[13px] text-secondary/80 w-full sm:w-[100px] shrink-0'>{label}</span>
       <ul className='flex flex-wrap gap-2' aria-label={label}>
         {orgs.map((o) => (
           <OrgPill key={o.login} {...o} />
