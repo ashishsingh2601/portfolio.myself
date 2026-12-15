@@ -1,183 +1,122 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { ashishResume } from "../assets";
+
 import { styles } from "../styles";
 import { navLinks } from "../constants";
-import { logo, menu, close } from "../assets";
-import {
-  xSvg,
-  mediumSvg,
-  linkedInSvg,
-  githubSvg,
-  instagramSvg,
-} from "../assets";
+import { ashishResume, menu, close } from "../assets";
+import SocialLinks from "./SocialLinks";
+
+const ResumeButton = ({ className = "", onClick }) => (
+  <a
+    href={ashishResume}
+    download='AshishSingh_Resume'
+    target='_blank'
+    rel='noreferrer'
+    onClick={onClick}
+    className={`inline-flex items-center justify-center rounded-lg border border-[#915EFF] px-4 py-2 text-[15px] font-medium text-white hover:bg-[#915EFF] transition-colors ${className}`}
+  >
+    Resume
+  </a>
+);
 
 const Navbar = () => {
   const [active, setActive] = useState("");
-  const [toggle, setToggle] = useState(false);
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      if (scrollTop > 100) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const go = (title) => {
+    setActive(title);
+    setOpen(false);
+  };
+
   return (
     <nav
-      className={`${
-        styles.paddingX
-      } w-full flex items-center py-5 fixed top-0 z-20 ${
-        scrolled ? "bg-primary" : "bg-transparent"
+      className={`${styles.paddingX} w-full flex items-center py-4 fixed top-0 z-20 transition-colors ${
+        scrolled || open ? "bg-primary/90 backdrop-blur border-b border-white/5" : "bg-transparent"
       }`}
     >
-      <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
-        <Link
-          to="/"
-          className="flex items-center gap-2"
-          onClick={() => {
-            setActive("");
-            window.scrollTo(0, 0);
+      <div className='w-full flex justify-between items-center max-w-7xl mx-auto'>
+        <a
+          href='#'
+          className='flex items-center gap-2'
+          onClick={(e) => {
+            e.preventDefault();
+            go("");
+            window.scrollTo({ top: 0, behavior: "smooth" });
           }}
-        ></Link>
+        >
+          <span className='text-white text-[18px] font-bold'>
+            Ashish Singh
+          </span>
+        </a>
 
-        <div className="container  flex direction-row">
-          <div className="item mx-3">
-            <button>
-              <a
-                href="https://x.com/echtcipher"
-              >
-                <img
-                  src={xSvg}
-                  alt="X"
-                  className="w-9 h-9 object-contain fill-white bg-color-white"
-                />
-              </a>
-            </button>
-          </div>
-          <div className="item mx-3">
-            <button>
-              <a
-                href="https://medium.com/@ashishere"
-                xlink:href="https://medium.com/@ashishere"
-              >
-                <img
-                  src={mediumSvg}
-                  alt="medium"
-                  className="w-9 h-9 object-contain fill-white bg-color-white"
-                />
-              </a>
-            </button>
-          </div>
-          <div className="item mx-3">
-            <button>
-              <a
-                href="https://www.linkedin.com/in/ashishh99/"
-                xlink:href="https://www.linkedin.com/in/ashishh99/"
-              >
-                <img
-                  src={linkedInSvg}
-                  alt="linkedIn"
-                  className="w-9 h-9 object-contain fill-white bg-color-white"
-                />
-              </a>
-            </button>
-          </div>
-          <div className="item mx-3">
-            <button>
-              <a
-                href="https://github.com/ashishsingh2601"
-                xlink:href="https://github.com/ashishsingh2601"
-              >
-                <img
-                  src={githubSvg}
-                  alt="github"
-                  className="w-9 h-9 object-contain fill-white bg-color-white"
-                />
-              </a>
-            </button>
-          </div>
-          <div className="item mx-3">
-            <button>
-              <a
-                href="https://www.instagram.com/iashishere/"
-                xlink:href="https://www.instagram.com/iashishere/"
-              >
-                <img
-                  src={instagramSvg}
-                  alt="instagram"
-                  className="w-9 h-9 object-contain fill-white bg-color-white"
-                />
-              </a>
-            </button>
-          </div>
-        </div>
-
-        <ul className="list-none hidden sm:flex flex-row gap-10">
-          {navLinks.map((nav) =>
-            nav.title === "Resume" ? (
-              <li className="hover:text-white text-[18px] font-medium cursor-pointer text-red-600">
+        <div className='hidden sm:flex items-center gap-8'>
+          <ul className='list-none flex flex-row gap-8'>
+            {navLinks.map((nav) => (
+              <li key={nav.id}>
                 <a
-                  href={ashishResume}
-                  download="AshishSingh_Resume"
-                  target="_blank"
-                  rel="noreferrer"
+                  href={`#${nav.id}`}
+                  onClick={() => go(nav.title)}
+                  className={`${
+                    active === nav.title ? "text-white" : "text-secondary"
+                  } hover:text-white text-[16px] font-medium transition-colors`}
                 >
-                  Resume
+                  {nav.title}
                 </a>
               </li>
-            ) : (
-              <li
-                key={nav.id}
-                className={`${
-                  active === nav.title ? "text-white" : "text-secondary"
-                } hover:text-white text-[18px] font-medium cursor-pointer`}
-                onClick={() => setActive(nav.title)}
-              >
-                <a href={`#${nav.id}`}>{nav.title}</a>
-              </li>
-            )
-          )}
-        </ul>
+            ))}
+          </ul>
+          <ResumeButton />
+        </div>
 
-        <div className="sm:hidden flex flex-1 justify-end items-center">
-          <img
-            src={toggle ? close : menu}
-            alt="menu"
-            className="w-[28px] h-[28px] object-contain"
-            onClick={() => setToggle(!toggle)}
-          />
+        <div className='sm:hidden flex items-center'>
+          <button
+            type='button'
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls='mobile-menu'
+            onClick={() => setOpen((v) => !v)}
+            className='p-2 -mr-2'
+          >
+            <img src={open ? close : menu} alt='' className='w-[28px] h-[28px] object-contain' />
+          </button>
 
           <div
+            id='mobile-menu'
             className={`${
-              !toggle ? "hidden" : "flex"
-            } p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}
+              open ? "flex" : "hidden"
+            } p-6 black-gradient absolute top-[68px] right-0 mx-4 my-2 min-w-[220px] z-10 rounded-xl flex-col gap-5 shadow-card`}
           >
-            <ul className="list-none flex justify-end items-start flex-1 flex-col gap-4">
+            <ul className='list-none flex flex-col gap-4'>
               {navLinks.map((nav) => (
-                <li
-                  key={nav.id}
-                  className={`font-poppins font-medium cursor-pointer text-[16px] ${
-                    active === nav.title ? "text-white" : "text-secondary"
-                  }`}
-                  onClick={() => {
-                    setToggle(!toggle);
-                    setActive(nav.title);
-                  }}
-                >
-                  <a href={`#${nav.id}`}>{nav.title}</a>
+                <li key={nav.id}>
+                  <a
+                    href={`#${nav.id}`}
+                    onClick={() => go(nav.title)}
+                    className={`block py-1 font-medium text-[17px] ${
+                      active === nav.title ? "text-white" : "text-secondary"
+                    }`}
+                  >
+                    {nav.title}
+                  </a>
                 </li>
               ))}
             </ul>
+            <ResumeButton className='w-full' onClick={() => setOpen(false)} />
+            <SocialLinks className='-ml-2 flex-wrap' iconClassName='w-5 h-5' />
           </div>
         </div>
       </div>

@@ -23,6 +23,11 @@ import {
   clearConnect,
   infa,
   salesforce,
+  xSvg,
+  mediumSvg,
+  linkedInSvg,
+  githubSvg,
+  instagramSvg,
 } from "../assets";
 
 
@@ -30,22 +35,17 @@ import {
 
 
 export const navLinks = [
-  {
-    id: "resume",
-    title: "Resume",
-  },
-  {
-    id: "about",
-    title: "About",
-  },
-  {
-    id: "work",
-    title: "Work",
-  },
-  {
-    id: "contact",
-    title: "Contact",
-  },
+  { id: "about", title: "About" },
+  { id: "work", title: "Experience" },
+  { id: "contact", title: "Contact" },
+];
+
+export const socialLinks = [
+  { name: "X", url: "https://x.com/echtcipher", icon: xSvg },
+  { name: "Medium", url: "https://medium.com/@ashishere", icon: mediumSvg },
+  { name: "LinkedIn", url: "https://www.linkedin.com/in/ashishh99/", icon: linkedInSvg },
+  { name: "GitHub", url: "https://github.com/ashishsingh2601", icon: githubSvg },
+  { name: "Instagram", url: "https://www.instagram.com/iashishere/", icon: instagramSvg },
 ];
 
 const technologies = [
@@ -158,7 +158,7 @@ const experiences = [
     title: "Web Development Intern",
     company_name: "JWilliamson.INC",
     icon: jwilliamson,
-    iconBg: "#383E56",
+    iconBg: "#E6DEDD",
     date: "March 2021 - July 2021",
     points: [
       "UI Development: React.js, AntDesign",
