@@ -197,6 +197,47 @@ const testimonials = [
   },
 ];
 
+// Curated open-source work. Stars and statuses are snapshots (2026-12-16); update by hand.
+const openSource = [
+  {
+    type: "pr",
+    repo: "apache/airflow",
+    repoUrl: "https://github.com/apache/airflow",
+    stars: "48k",
+    title: "Keep polling trigger data after a network or server error",
+    number: 78870,
+    url: "https://github.com/apache/airflow/pull/78870",
+    status: "Open",
+    date: "Dec 2026",
+  },
+  {
+    type: "pr",
+    repo: "Hacker0x01/react-datepicker",
+    repoUrl: "https://github.com/Hacker0x01/react-datepicker",
+    stars: "8.4k",
+    title: "fix: keep datepicker popper inside the viewport on narrow screens",
+    number: 6346,
+    url: "https://github.com/Hacker0x01/react-datepicker/pull/6346",
+    status: "Open",
+    date: "Dec 2026",
+    note: "Fixes the bug I reported in #6341.",
+    relatedUrl: "https://github.com/Hacker0x01/react-datepicker/issues/6341",
+  },
+  {
+    type: "issue",
+    repo: "Hacker0x01/react-datepicker",
+    repoUrl: "https://github.com/Hacker0x01/react-datepicker",
+    stars: "8.4k",
+    title: "A11y props (aria-describedby etc.) were undefined in customInput",
+    number: 5580,
+    url: "https://github.com/Hacker0x01/react-datepicker/issues/5580",
+    status: "Fixed upstream",
+    date: "Apr 2025",
+    note: "Reported the bug and proposed the fix in the thread; shipped in maintainer PR #6056 (Nov 2025).",
+    relatedUrl: "https://github.com/Hacker0x01/react-datepicker/pull/6056",
+  },
+];
+
 const projects = [
   {
     name: "ThreadIt",
@@ -314,4 +355,4 @@ const projects = [
   // },
 ];
 
-export { technologies, experiences, testimonials, projects };
+export { technologies, experiences, testimonials, openSource, projects };
