@@ -220,3 +220,18 @@ describe("validateOpenSourceData", () => {
     expect(() => validateOpenSourceData(bad)).toThrow(/avatar/);
   });
 });
+
+import { mergeMemberOrgs } from "./build-data.mjs";
+
+describe("mergeMemberOrgs", () => {
+  const a = (login) => ({ login, avatar_url: `https://avatars.githubusercontent.com/u/${login}?v=4` });
+
+  it("combines public memberships with listed ones, public first, no duplicates (case-insensitive)", () => {
+    expect(mergeMemberOrgs([a("fossasia")], [a("FOSSASIA"), a("OpnTec")]).map((o) => o.login)).toEqual(["fossasia", "OpnTec"]);
+  });
+
+  it("works with either list empty", () => {
+    expect(mergeMemberOrgs([], [a("OpnTec")]).map((o) => o.login)).toEqual(["OpnTec"]);
+    expect(mergeMemberOrgs([a("fossasia")], []).map((o) => o.login)).toEqual(["fossasia"]);
+  });
+});

@@ -54,8 +54,9 @@ and manual runs refresh it too.
   contributions in `src/config/openSource.js`.
 - Refresh the committed snapshot locally: `node scripts/fetch-open-source.mjs`
   (uses `gh auth token`).
-- Org memberships only show if public: org page → People → your name →
-  visibility **Public**.
+- Private org memberships aren't visible to the API: list them in
+  `MEMBER_ORGS`, or make them public (org page → People → your name →
+  **Public**) and they're picked up automatically.
 - GitHub pauses scheduled runs after 60 days with no commits; any push, or
   "Run workflow" in the Actions tab, resumes them.
 

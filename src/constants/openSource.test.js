@@ -39,6 +39,10 @@ describe("openSource (generated snapshot)", () => {
     for (const c of openSource) expect(Number(c.date.slice(-4)), c.title).toBeGreaterThanOrEqual(2025);
   });
 
+  it("shows the organisations I'm a member of", () => {
+    expect(openSourceOrgs.memberOf.map((o) => o.login)).toEqual(["fossasia", "OpnTec"]);
+  });
+
   it("derives the organisations I've contributed to", () => {
     expect(openSourceOrgs.contributedTo.map((o) => o.login)).toEqual(["apache", "Hacker0x01"]);
     for (const o of [...openSourceOrgs.contributedTo, ...openSourceOrgs.memberOf]) {
