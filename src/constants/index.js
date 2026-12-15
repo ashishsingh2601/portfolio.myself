@@ -121,65 +121,77 @@ const skills = [
   },
 ];
 
+// Grouped by company, newest first. Dates: "YYYY-MM", "present" or "TBD".
+// Roles inside a company are newest first.
 const experiences = [
-  // TODO(ashish): replace placeholders with the real Salesforce title, start date and highlights.
+  // TODO(ashish): Salesforce title, dates, highlights and tech.
   {
-    title: "TBD",
-    company_name: "Salesforce",
-    icon: salesforce,
-    iconBg: "#ffffff",
-    date: "TBD",
-    points: ["TBD"],
+    company: "Salesforce",
+    logo: salesforce,
+    logoBg: "#ffffff",
+    roles: [{ title: "TBD", start: "TBD", end: "TBD", points: ["TBD"], tech: [] }],
   },
-  // TODO(ashish): fill in the Informatica end date and more highlights.
+  // TODO(ashish): Informatica end date, more highlights and tech.
   {
-    title: "Software Engineer",
-    company_name: "Informatica",
-    icon: infa,
-    iconBg: "#383E56",
-    date: "June 2024 - TBD",
-    points: [
-      "Contributing to Informatica's Design System 'Droplets'",
+    company: "Informatica",
+    logo: infa,
+    logoBg: "#383E56",
+    roles: [
+      {
+        title: "Software Engineer",
+        start: "2024-06",
+        end: "TBD",
+        points: ["Contributing to Informatica's Design System 'Droplets'"],
+        tech: ["Design Systems"],
+      },
     ],
   },
   {
-    title: "Software Engineer",
-    company_name: "Paytm",
-    icon: paytm,
-    iconBg: "#383E56",
-    date: "July 2022 - May 2024",
-    points: [
-      "Working on NAGAD Wallet project",
-      "Build Complex modules like USER TYPE, Cashback Reversal, Limit Heads, Onboarding logic and components",
-      "Wrote validations with all the edge cases",
-      "Wrote readable, resusable code",
-      "Built common components that are used throughout the application",
-      "Tech Used: React.js, TypeScript, Material UI, Redux, React Hook Form",
+    company: "Paytm",
+    logo: paytm,
+    logoBg: "#E6DEDD",
+    roles: [
+      {
+        title: "Software Engineer",
+        start: "2022-07",
+        end: "2024-05",
+        points: [
+          "Working on NAGAD Wallet project",
+          "Built complex modules like USER TYPE, Cashback Reversal, Limit Heads, Onboarding logic and components",
+          "Wrote validations with all the edge cases",
+          "Wrote readable, reusable code",
+          "Built common components that are used throughout the application",
+        ],
+        tech: ["React", "TypeScript", "Material UI", "Redux", "React Hook Form"],
+      },
+      {
+        title: "Software Engineer Intern",
+        start: "2022-04",
+        end: "2022-07",
+        points: ["Worked with BO team on NAGAD Wallet Project"],
+        tech: ["React", "TypeScript", "Redux"],
+      },
     ],
   },
   {
-    title: "Software Engineer Intern",
-    company_name: "Paytm",
-    icon: paytm,
-    iconBg: "#E6DEDD",
-    date: "April 2022 - July 2022",
-    points: [
-      "Worked with BO team on NAGAD Wallet Project",
-      "Tech Used: React.js, TypeScript, Redux",
-    ]
-  },
-  {
-    title: "Web Development Intern",
-    company_name: "JWilliamson.INC",
-    icon: jwilliamson,
-    iconBg: "#E6DEDD",
-    date: "March 2021 - July 2021",
-    points: [
-      "UI Development: React.js, AntDesign",
-      "Twitch Extention Development: React.js, Node.js, Express.js, Twitch Developer Rig, Ngrok",
-      "Built Discord Bots: Using Python",
-      "Worked With AWS",
-      "Got familiar with Docker, K8S Architecture and workflow"
+    company: "JWilliamson.INC",
+    logo: jwilliamson,
+    logoBg: "#E6DEDD",
+    earlier: true,
+    roles: [
+      {
+        title: "Web Development Intern",
+        start: "2021-03",
+        end: "2021-07",
+        points: [
+          "UI development with React.js and Ant Design",
+          "Twitch extension development with React.js, Node.js, Express.js, Twitch Developer Rig and Ngrok",
+          "Built Discord bots in Python",
+          "Worked with AWS",
+          "Got familiar with Docker, Kubernetes architecture and workflow",
+        ],
+        tech: ["React", "Ant Design", "Node.js", "Express", "Python", "AWS"],
+      },
     ],
   },
 ];
