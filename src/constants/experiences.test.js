@@ -15,10 +15,10 @@ describe("experiences", () => {
 
   it("states the Salesforce outcomes with the exact figures given", () => {
     const text = company("Salesforce").roles[0].points.join(" ");
-    for (const fact of ["0% to 100%", "30+", "Rollup 4", "zero breaking changes", "60 to 5 min", "92%", "99.96%", "2,506 → 1", "46%", "29", "80 files", "13 vulnerabilities", "52 months", "6 releases", "10.7%", "235 PRs", "9 repositories"]) {
+    for (const fact of ["0% to 100%", "Rollup 4", "ESM, CJS, UMD", "dist/", "Slack alerting", "propagation-failure visibility", "v18 to v25", "11 high", "TLS / Service Worker", "zero breaking changes", "60 to 5 min", "92%", "99.96%", "2,506 → 1", "46%", "29", "80 files", "13 vulnerabilities", "52 months", "6 releases", "10.7%", "235 PRs", "9 repositories"]) {
       expect(text, fact).toContain(fact);
     }
-    expect(company("Salesforce").roles[0].points).toHaveLength(8);
+    expect(company("Salesforce").roles[0].points).toHaveLength(9);
   });
 
   it("leads each recent role with impact tiles", () => {
@@ -30,7 +30,7 @@ describe("experiences", () => {
   });
 
   it("lists tech that matches the work", () => {
-    expect(company("Salesforce").roles[0].tech).toEqual(["TypeScript", "Rollup", "Vite", "Stylus", "GitHub Actions", "semantic-release", "MSW", "Playwright", "AI agents", "WCAG 2.2 AA"]);
+    expect(company("Salesforce").roles[0].tech).toEqual(["TypeScript", "Rollup", "Vite", "Stylus", "GitHub Actions", "semantic-release", "MSW", "Playwright", "AI agents", "Slack", "WCAG 2.2 AA"]);
     expect(company("Informatica").roles[0].tech).toEqual(["Jest", "React Testing Library", "Playwright", "Evinced", "Storybook", "Web Components", "Docker"]);
   });
 
@@ -46,6 +46,16 @@ describe("experiences", () => {
       ["Software Engineer", "2022-07", "2024-05"],
       ["Software Engineer Intern", "2022-04", "2022-07"],
     ]);
+  });
+
+  it("leads Paytm with the NAGAD Wallet modules, including RBAC", () => {
+    const [se] = company("Paytm").roles;
+    expect(se.points[0]).toMatch(/^Engineered core modules of \*\*NAGAD Wallet\*\*/);
+    expect(se.points[0]).toContain("role-based access control (RBAC)");
+  });
+
+  it("leads the 2021 internship with its measured outcome", () => {
+    expect(company("JWilliamson.INC").roles[0].points[0]).toContain("**30%**");
   });
 
   it("moves 'Tech Used' bullets into tech chips", () => {
