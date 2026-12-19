@@ -29,7 +29,7 @@ import salesforce from "./company/salesforce.svg";
 import carrent from "./carrent.png";
 import jobit from "./jobit.png";
 import tripguide from "./tripguide.png";
-import ashishResume from "./_ashish_singh_resume_new.pdf"
+import ashishResume from "./Ashish_Singh_Resume.pdf"
 // TODO(ashish): replace with your photo (square image works best), keep the export name.
 import heroImage from "./ashish.jpg";
 import loosequadImg from "./projects/loosequad.jpg";
