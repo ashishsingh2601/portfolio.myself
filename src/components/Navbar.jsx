@@ -8,7 +8,7 @@ import SocialLinks from "./SocialLinks";
 const ResumeButton = ({ className = "", onClick }) => (
   <a
     href={ashishResume}
-    download='AshishSingh_Resume'
+    download='Ashish_Singh_Resume.pdf'
     target='_blank'
     rel='noreferrer'
     onClick={onClick}
