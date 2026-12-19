@@ -15,14 +15,14 @@ describe("experiences", () => {
 
   it("states the Salesforce outcomes with the exact figures given", () => {
     const text = company("Salesforce").roles[0].points.join(" ");
-    for (const fact of ["0% to 100%", "Rollup 4", "ESM, CJS, UMD", "dist/", "Slack alerting", "propagation-failure visibility", "v18 to v25", "11 high", "TLS / Service Worker", "zero breaking changes", "60 to 5 min", "92%", "99.96%", "2,506 → 1", "46%", "29", "80 files", "13 vulnerabilities", "52 months", "6 releases", "10.7%", "235 PRs", "9 repositories"]) {
+    for (const fact of ["0% to 100%", "Rollup 4", "ESM, CJS, UMD", "dist/", "Slack alerting", "propagation-failure visibility", "v18 to v25", "11 high", "TLS / Service Worker", "zero breaking changes", "92%", "99.96%", "2,506 → 1", "46%", "29", "80 files", "13 vulnerabilities", "52 months", "6 releases", "10.7%", "235 PRs", "9 repositories"]) {
       expect(text, fact).toContain(fact);
     }
-    expect(company("Salesforce").roles[0].points).toHaveLength(9);
+    expect(company("Salesforce").roles[0].points).toHaveLength(8);
   });
 
   it("leads each recent role with impact tiles", () => {
-    expect(company("Salesforce").roles[0].impact.map((i) => i.value)).toEqual(["0 → 100%", "−92%", "99.96%", "235 PRs"]);
+    expect(company("Salesforce").roles[0].impact.map((i) => i.value)).toEqual(["0 → 100%", "6 releases", "99.96%", "235 PRs"]);
     expect(company("Informatica").roles[0].impact.map((i) => i.value)).toEqual(["60+", "132 files"]);
     for (const c of experiences) for (const r of c.roles) for (const i of r.impact ?? []) {
       expect(i.label.length, i.label).toBeLessThanOrEqual(34);
@@ -46,6 +46,10 @@ describe("experiences", () => {
       ["Software Engineer", "2022-07", "2024-05"],
       ["Software Engineer Intern", "2022-04", "2022-07"],
     ]);
+  });
+
+  it("drops the CI failure-response agent, which is not in use", () => {
+    expect(company("Salesforce").roles[0].points.join(" ")).not.toMatch(/failure-response agent|60 to 5 min/);
   });
 
   it("leads Paytm with the NAGAD Wallet modules, including RBAC", () => {
