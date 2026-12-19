@@ -37,7 +37,7 @@ export const navLinks = [
 ];
 
 export const socialLinks = [
-  { name: "X", url: "https://x.com/iashishhere", icon: xSvg },
+  { name: "X", url: "https://x.com/iashishere", icon: xSvg },
   { name: "Medium", url: "https://medium.com/@ashishere", icon: mediumSvg },
   { name: "LinkedIn", url: "https://www.linkedin.com/in/ashishh99/", icon: linkedInSvg },
   { name: "GitHub", url: "https://github.com/ashishsingh2601", icon: githubSvg },
