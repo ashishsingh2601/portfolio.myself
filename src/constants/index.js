@@ -75,14 +75,17 @@ const skills = [
       { name: "GraphQL" },
       { name: "Design Systems" },
       { name: "Design Tokens" },
+      { name: "Web Components" },
       { name: "Storybook" },
       { name: "Stylus" },
+      { name: "Accessibility (WCAG 2.2 AA)" },
     ],
   },
   {
     category: "Backend",
     items: [
       { name: "Node.js", icon: nodejs },
+      { name: "Express" },
       { name: "REST APIs" },
       { name: "WebSockets" },
       { name: "Kafka" },
@@ -108,9 +111,9 @@ const skills = [
       { name: "Jest" },
       { name: "React Testing Library" },
       { name: "Playwright" },
+      { name: "Visual Regression Testing" },
       { name: "MSW" },
       { name: "ESLint" },
-      { name: "WCAG 2.2 AA" },
     ],
   },
   {
@@ -287,7 +290,7 @@ const projects = [
     stat: "590+ npm downloads",
     npmDownloads: { package: "loosequad", since: "2026-12-04" },
     highlights: ["Spatial indexing", "O(1) moves", "Benchmarked vs d3-quadtree", "Zero dependencies"],
-    tech: ["TypeScript", "Vitest", "tsup", "Biome"],
+    tech: ["TypeScript", "Vitest", "tsup", "Biome", "npm"],
   },
   {
     name: "ClearConnect",
@@ -307,7 +310,7 @@ const projects = [
     liveUrl: "https://foodify-frontend-048b.onrender.com",
     codeUrl: "https://github.com/ashishsingh2601/foodify",
     highlights: ["Stripe payments", "Auth0 authentication", "MongoDB", "Cloudinary image uploads", "Dark mode"],
-    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui", "React Query", "Node.js", "Express", "MongoDB", "Stripe", "Auth0"],
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Query", "Node.js", "Express", "MongoDB", "Stripe", "Auth0"],
   },
 ];
 
