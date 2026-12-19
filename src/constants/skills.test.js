@@ -20,7 +20,7 @@ describe("skills", () => {
     const names = Object.fromEntries(skills.map((g) => [g.category, g.items.map((i) => i.name)]));
     expect(names).toEqual({
       Languages: ["TypeScript", "JavaScript", "Go", "Python", "C++", "Shell / Bash", "HTML / CSS"],
-      "AI Engineering": ["Claude Code", "Agentic Workflows", "Multi-Agent Orchestration", "Custom Agent Skills", "MCP"],
+      "AI Engineering": ["Claude Code", "Agentic Workflows", "Multi-Agent Orchestration", "Custom Agent Skills", "MCP", "LLM Evals"],
       Frontend: ["React", "GraphQL", "Design Systems", "Design Tokens", "Storybook", "Stylus"],
       Backend: ["Node.js", "REST APIs", "WebSockets", "Kafka", "PostgreSQL", "MongoDB"],
       "Build & CI/CD": ["Rollup", "Vite", "webpack", "GitHub Actions", "Docker", "semantic-release", "Monorepos"],

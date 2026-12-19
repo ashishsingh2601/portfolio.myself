@@ -8,6 +8,12 @@ describe("profile", () => {
     for (const p of profile.phrases) expect(p.length, p).toBeLessThanOrEqual(36);
   });
 
+  it("tells the headline story in order: scale, full stack, AI, frontend platform, design systems", () => {
+    const order = [/at scale/i, /full-stack.*4\.5\+/i, /genai|agentic/i, /frontend platform/i, /design system/i];
+    expect(profile.phrases).toHaveLength(order.length);
+    order.forEach((re, i) => expect(profile.phrases[i]).toMatch(re));
+  });
+
   it("describes the phrases for screen readers in one sentence", () => {
     expect(profile.phrasesSr).toMatch(/\.$/);
   });
