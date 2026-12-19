@@ -26,6 +26,12 @@ describe("projects", () => {
     expect(byName("loosequad").stat).toBe("590+ npm downloads");
   });
 
+  it("lists the same project tech as the resume", () => {
+    const tech = Object.fromEntries(projects.map((p) => [p.name, p.tech]));
+    expect(tech.loosequad).toEqual(["TypeScript", "Vitest", "tsup", "Biome", "npm"]);
+    expect(tech.Foodify).toEqual(["React", "TypeScript", "Vite", "Tailwind CSS", "React Query", "Node.js", "Express", "MongoDB", "Stripe", "Auth0"]);
+  });
+
   it("gives every project a landing image, short highlights and a tech stack", () => {
     for (const p of projects) {
       expect(p.image, p.name).toBeTruthy();
