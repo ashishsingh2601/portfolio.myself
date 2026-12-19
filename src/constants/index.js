@@ -139,7 +139,7 @@ const profile = {
     "Full-stack software engineer with 4.5+ years of experience who builds software at scale, ships GenAI and agentic workflows, engineers frontend platforms and crafts accessible design systems.",
   about: [
     "I'm a full-stack engineer who builds the foundations other engineers ship on: frontend platforms, design systems, build pipelines and release tooling used across an entire enterprise product suite.",
-    "My focus is making quality automatic. Contract gates that catch breaking changes before merge, migrations consumers never notice, releases that actually ship, and AI agents that take CI failures and lint debt off the team's plate.",
+    "My focus is making quality automatic. Contract gates that catch breaking changes before merge, migrations consumers never notice, releases that actually ship, and AI agent skills that clear lint debt off the team's plate.",
     "Accessibility is part of done, not a follow-up, and I leave every codebase easier to change than I found it.",
   ],
 };
@@ -156,7 +156,7 @@ const experiences = [
         end: "present",
         impact: [
           { value: "0 → 100%", label: "API breaks caught before merge" },
-          { value: "−92%", label: "CI failure detection time" },
+          { value: "6 releases", label: "in one month, after 52 idle months" },
           { value: "99.96%", label: "fewer test-lint violations" },
           { value: "235 PRs", label: "top 5 of ~20 contributors" },
         ],
@@ -164,7 +164,6 @@ const experiences = [
           "Built a zero-maintenance TypeScript API-surface gate that runs on every PR push and blocks breaking public-contract changes before merge, taking pre-merge detection of type regressions from **0% to 100%**. IDMC product teams used to find these only after release; the gate uses a symlinked shared-dependency strategy, fails fast with cancel-in-progress concurrency, and ended the consumer-report → hotfix → patch-release loop.",
           "Re-platformed the build of a design system used across the entire IDMC product suite from Pika to **Rollup 4** with **zero breaking changes**: every release still ships ESM, CJS, UMD and TypeScript declarations, and the legacy dist/ paths still work. Moved its playground from webpack to **Vite** with a custom Stylus theme-compiler plugin for live theme reloading.",
           "Integrated the core design-system repo into the org's release propagation and **Slack alerting** pipeline. Component and icon releases now regenerate core's lockfile automatically and every failed run alerts the team, taking propagation-failure visibility from **0% to 100%** and removing the manual lockfile update after every upstream release.",
-          "Built an agentic engineering toolkit: an autonomous CI failure-response agent that watches 4 repos and spawns fix workflows, cutting failure detection from **60 to 5 min (92%)**, plus lint-triage skills, worktree pools for parallel agents and a pre-push gate.",
           "Led an AI-accelerated code-quality programme: agent skills I wrote for automated lint triage and fixing cut test-lint violations by **99.96% (2,506 → 1)** across 15 core components, clearing **46%** of the repo-wide backlog, and I re-enabled **29** type-safety and testing rules in the IDMC application framework.",
           "Revived a semantic-release pipeline that had shipped nothing for **52 months**: upgraded it from v18 to v25, rebuilt its tokens, rulesets and branch protection, then delivered **6 releases** in one month through dev → alpha → beta → stable.",
           "Modernised the toolchain and supply chain across 3 repos: a security-driven MSW v0 → v2 migration over **80 files** that resolved **13 vulnerabilities** (2 critical, 11 high), Vite 8 compatibility, a vulnerable proxy dependency fixed, **92%** of deprecated keyboard APIs removed, and Playwright visual regression suites for 4 complex components. Root-caused a silent TLS / Service Worker failure that left the app blank in every fresh session.",
