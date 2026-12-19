@@ -14,7 +14,7 @@ describe("navLinks", () => {
 describe("socialLinks", () => {
   it("keeps the same profiles, with X in place of Twitter", () => {
     expect(socialLinks.map((s) => [s.name, s.url])).toEqual([
-      ["X", "https://x.com/iashishhere"],
+      ["X", "https://x.com/iashishere"],
       ["Medium", "https://medium.com/@ashishere"],
       ["LinkedIn", "https://www.linkedin.com/in/ashishh99/"],
       ["GitHub", "https://github.com/ashishsingh2601"],
